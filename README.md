@@ -7,6 +7,7 @@ Game-specific patches for PS Patch System. Each title lists the game build it wa
 | Game | Title ID | Game version | Patches |
 | --- | --- | --- | --- |
 | [Resident Evil 2 Remake](patches/PPSA04289/README.md) | PPSA04289 | 01.000.003 | 120 Hz output with native ray tracing, 40 fps cap |
+| [Resident Evil 3 Remake](patches/PPSA03953/README.md) | PPSA03953 | 01.000.004 | 120 Hz output with native ray tracing, 40 fps cap (console test pending) |
 
 ## Install
 

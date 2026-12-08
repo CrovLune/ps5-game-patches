@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <TitleID>
+        <ID>PPSA03953</ID>
+    </TitleID>
+    <Metadata Title="Resident Evil 3"
+              Name="120 Hz output with native ray tracing"
+              Note="Enable Ray Tracing and leave High Frame Rate Mode off in the game settings."
+              Author="Codex"
+              PatchVer="1.0"
+              AppVer="01.000.004"
+              ImageBase="0x00000000"
+              AppElf="eboot.bin">
+        <PatchList>
+            <!-- Game module offset. Expected bytes: 41 8a 9e b9 05 00 00. -->
+            <Line Type="bytes" Address="0x02fa94e1" Value="b3010f1f440000"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Resident Evil 3"
+              Name="40 fps cap in 120 Hz output"
+              Note="Enable with the 120 Hz output patch to request one flip every three refreshes."
+              Author="Codex"
+              PatchVer="1.0"
+              AppVer="01.000.004"
+              ImageBase="0x00000000"
+              AppElf="eboot.bin">
+        <PatchList>
+            <!-- Use flip divisor 3 when the game has confirmed HFR. -->
+            <Line Type="bytes" Address="0x02fa9534" Value="418b9e500300004180beb7050000017505bb0300000041399e4c030000746831f68d43ffb90200000083fb030f4dc185db0f4ff0418b7e1066662e0f1f840000000000"/>
+            <!-- Reapply the flip rate after a successful HFR transition. -->
+            <Line Type="bytes" Address="0x02fa95ab" Value="41c7864c030000ffffffffe979ffffff"/>
+        </PatchList>
+    </Metadata>
+</Patch>
