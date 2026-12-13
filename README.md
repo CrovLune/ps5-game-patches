@@ -17,6 +17,37 @@ Game-specific patches for PS Patch System. Each title lists the game build it wa
 
 To revert, disable the entries in the patch manager and relaunch the game. [PS Patch System documentation](https://github.com/illusionyy/ps-patch-system)
 
+## Developing new patches
+
+The same capture, disassembly, assembly and instruction-testing tools used for
+cheats can help create frame-rate and other game executable patches. See:
+
+- [Development workflow](docs/DEVELOPMENT.md): capture readable code, map addresses,
+  trace settings/state transitions, build reversible candidates and verify output.
+- [Tool inventory and setup](docs/TOOLS.md): Python, Capstone, Unicorn, pytest,
+  Clang/LLVM, the PS5 SDK, Docker and the existing console interfaces.
+- [SDK toolchain recipe](toolchain/README.md): use an existing image or build a
+  replacement from a selected upstream SDK release.
+
+For host-side analysis:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python tools/check_setup.py
+```
+
+This repo distributes PS Patch System XML. The RE2 offline helper can also write
+a verified, separate readable ELF analysis copy. A loaded memory image or patched
+ELF is not automatically an installable encrypted/signed `eboot.bin`; that requires
+its own supported preparation and deployment process. The workflow explains these
+outputs and their different verification requirements.
+
 ## Repository layout
 
 Each `patches/<TitleID>/` folder contains the installable XML, a README with game-specific instructions, and any verification tools for that title.
+
+`docs/` contains the reusable development workflow and tool inventory. `tools/`
+contains read-only environment checks; `toolchain/` contains SDK setup instructions
+and a replacement Docker build recipe. Full game binaries, captures and SDK
+archives stay outside Git.
