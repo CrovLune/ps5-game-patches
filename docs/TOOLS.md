@@ -102,3 +102,19 @@ This tool checks for memory-dump layout, including executable segments whose
 `p_offset` equals `p_vaddr`. It is not a general SELF editor, and it does not output
 an installable encrypted/signed executable. RE3 has an installable XML definition
 in this repository, but no dedicated offline ELF-writing helper here.
+
+## Sony PS2 Classics Lua candidates
+
+[Code Veronica's builder](../patches/CUSA07343/sony_cvx60.py) uses Python 3.9+,
+the pinned external CVX60 PAL release and an owned PAL RAM capture. Lua and `luac`
+run callback mocks and syntax checks; Unicorn 2.1.4 executes MIPS arithmetic and
+the release's MIPS64 state initializer. The host checks used Lua 5.5.1; the
+installed Sony emulator identifies itself as Lua 5.3. Generated scripts use only
+5.3-compatible syntax, but emulator API support still requires the boot probe.
+Host Lua bytecode is never deployed: only source text is transferred.
+
+FTP transfers a single per-title Lua overlay. An existing, working ShadowMount+
+1.7beta12 service supplies its documented file redirects and sandbox `/data`
+alias. CheatRunner supplies current title/build/launch identity; it is not the
+boot Lua loader. These are separate tools with separate evidence requirements.
+See [boot loading and rollback](../patches/CUSA07343/SONY-BOOT.md).

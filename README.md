@@ -13,7 +13,7 @@ Game-specific patches for PS Patch System. Each title lists the game build it wa
 
 | Game | Build | Work started | Status |
 | --- | --- | --- | --- |
-| [Code Veronica X PAL](patches/CUSA07343/README.md) | CUSA07343 01.00 / SLES-50306 | 60 Hz/30 FPS boot Lua, PAL timer compensation, CVX60 audit and image-quality profile | Offline candidate; not installed or measured; no XML deployment artifact |
+| [Code Veronica X PAL](patches/CUSA07343/README.md) | CUSA07343 01.00 / SLES-50306 | 60 Hz/30 FPS boot Lua, PAL timer compensation, CVX60 startup/heap integration and image-quality profile | Filename-loader XML verified on PS5; graphics testing pending; 13 offline tests pass |
 
 ## Install supported XML patches
 

@@ -1,16 +1,18 @@
 # Code Veronica X PAL — 30 FPS candidate and CVX60 quality profile
 
-**Experimental, not installed or measured on Sony's emulator.** Target:
+**Graphics experimental; filename boot loader verified on the PS5.** Target:
 CUSA07343 01.00, PS2 guest SLES-50306, PCSX2 CRC 6EA9DDA9. This folder contains a
-boot-time Lua candidate and offline tools, not an installable PS Patch System XML.
+boot-time Lua candidates, offline tools and a filename-loader XML. The XML alone
+does not enable the graphics patch; it requires the prepared external config.
 The existing live health/ammo/save cheats were not changed during this work.
 
 ## Proposed picture and motion profile
 
 1. Switch the PAL game from 50 Hz/25 logic updates to 480p/60 Hz and 30 updates.
 2. Keep play time and event countdowns at 50 PAL units/second for save compatibility.
-3. Port the separate CVX60 interpolated renderer for a 60 FPS presentation while
-   retaining 30 Hz game logic. This component is audited, not yet ported or deployed.
+3. Integrate the separate CVX60 interpolated renderer for a 60 FPS presentation while
+   retaining 30 Hz game logic. A guarded Sony startup candidate is implemented;
+   its runtime behavior is not yet validated.
 4. Use the proper PAL widescreen/FMV fixes with host 16:9 output, reduce motion blur,
    retain fog and the original lighting fix, and test actual output for artifacts.
 
@@ -53,7 +55,7 @@ the high half would leave a different float. The tests check exact decoded value
 The fade blocks use 30*n instead of PAL's 25*n; the actual MIPS arithmetic is tested.
 These are offline cases, not full-game audio/cutscene validation.
 
-## CVX60 port groundwork
+## CVX60 startup integration
 
 [inspect_cvx60.py](inspect_cvx60.py) reads only the pinned CVX60 v2.0 PAL release
 section. It rejects a changed file hash, unknown operations, duplicate or unaligned
@@ -62,10 +64,30 @@ writes and addresses outside the six entry sites and declared payload range.
 [cvx60-port-audit.json](cvx60-port-audit.json) records **3,605** words: six original
 game entry words matched and 3,599 payload words were zero in the baseline capture.
 The payload is at guest 0x01E78000–0x01E7B83B and does not overlap this base patch.
-Zero contents do not prove ownership or lifetime of that region: the code/BSS
-allocation and startup order still need checking. Code must be loaded before any
-entry hooks can call it. A PCSX2 patch=1 operation is not automatically equivalent
-to a Sony boot configuration or a safe mid-game WriteMem32 call.
+Zero contents alone do not prove ownership or lifetime of that region. The owned
+guest ELF's PT_LOAD ends at 0x01E44900, below the payload. Its CRT passes that end
+address and size -1 to SetupHeap: leaving that untouched could allow a later libc
+allocation to collide with CVX60. The game's separate syMalloc arena is static BSS.
+
+[sony-integration.json](sony-integration.json) records an explicit heap reservation:
+change only the two SetupHeap argument instructions to begin at 0x01E9D520. Keep the
+original game BSS clearing intact. The release's actual state_check instructions
+identify CVX60 BSS as 0x01E7B840–0x01E9D51F and build marker 0x99F69A2B at
+0x01E8C5E0. An offline MIPS64 execution test confirms those bounds, initialization,
+the build marker, repeat-call behavior and the unchanged adjacent canary/code.
+
+[sony_cvx60.py](sony_cvx60.py) builds a combined boot Lua with Sony's documented
+AddEntryPointHook callback and a guard on CRT entry 0x00100008. It checks all six original entry words, both
+heap words and the entire reserved allocation before writing anything. It loads
+the 3,599 payload words, clears the alignment gap and all BSS, reads back code,
+reserves the heap and installs the six entry words last. Failure during writing
+restores the original entry and heap words and raises an error before startup
+continues. Re-entering the CRT in the same process is deliberately unsupported.
+
+This depends on Sony running the entry-point callback before future blocks are JIT
+compiled. Lua mocks prove ordering in our script, not that emulator behavior.
+A PCSX2 patch=1 operation is not automatically a safe mid-game WriteMem32 call.
+The candidate must be cold-boot tested before being described as a working port.
 
 The CVX60 source separates 30 Hz logic from an extra draw pass and interpolation.
 Its documented limitations include some 30 FPS views/effects and approximately
@@ -83,6 +105,11 @@ python3 patches/CUSA07343/cvx_pal30.py build /external/pal-guest-ram.bin --outpu
 python3 patches/CUSA07343/cvx_pal30.py verify /external/SLES_503.06 --layout elf
 python3 patches/CUSA07343/inspect_cvx60.py /external/pal-guest-ram.bin /external/SLES-50306_6EA9DDA9.pnach
 .venv/bin/python patches/CUSA07343/test_cvx_pal30.py
+python3 patches/CUSA07343/sony_cvx60.py /external/pal-guest-ram.bin /external/SLES-50306_6EA9DDA9.pnach --output /external/new-sony-cvx60
+# First test the base without CVX60 or visual changes:
+python3 patches/CUSA07343/sony_cvx60.py /external/pal-guest-ram.bin /external/SLES-50306_6EA9DDA9.pnach --renderer base30 --four-three --blur stock --output /external/new-sony-base30
+# Additional tests need the pinned external inputs (never commit these inputs):
+CVX_PAL_RAM=/external/pal-guest-ram.bin CVX60_PNACH=/external/SLES-50306_6EA9DDA9.pnach python3 -m unittest discover -s patches/CUSA07343 -v
 ```
 
 The writer accepts a full 32 MiB guest image or a readable ELF32 MIPS input. ELF
@@ -96,18 +123,27 @@ Tests cover non-identity ELF mapping, original-word failures, source preservatio
 overwrite refusal, full-word normalization, float construction, actual MIPS fade
 arithmetic, Lua registration, 600 simulated vblanks, 300 logic ticks, countdown
 clamping, PAL fallback and CVX60 parser limits. The Lua API is mocked: passing it
-does not prove compatibility with the actual emulator.
+does not prove compatibility with the actual emulator. The five additional Sony
+integration tests exercise payload-before-entry ordering, conflict refusal without
+writes, heap reservation, guarded widescreen updates, repeat-boot rejection and
+the actual release's MIPS64 state initializer. All thirteen tests passed with the
+external verified PAL capture and pinned CVX60 release.
 
 ## Deployment and next validation
 
 Boot/display edits must run before Ps2Init and before the relevant code is compiled.
-A mid-game cheat is not a verified way to change the current video mode. A supported
-way to supply this custom Lua at cold boot has not yet been established for the
-installed package. Do not copy this into the native PS5 XML folder or overwrite
-the installed app0 configuration as an assumed deployment method.
+A mid-game cheat is not a verified way to change the current video mode.
+[Sony boot loading](SONY-BOOT.md) describes the per-title plain-text overlay route,
+the no-graphics API probe, staged testing and rollback. ShadowMount+ 1.7beta12's
+existing file-overlay service is reachable, but its first app0 overlay test left
+the stock Lua visible. The native filename-only fallback subsequently loaded the
+probe successfully on the PS5, and all required memory/register/hook/aspect APIs
+reported functions. The base30 profile is staged for its first gameplay test.
+Original package files are untouched. Do not copy Lua into the
+native PS5 XML folder or overwrite the installed app0 configuration.
 
-Next steps are to establish that boot-loading path, prove the CVX60 allocation and
-initialization order, then validate the base mode before adding the renderer and
+Next steps are to verify the boot probe and actual APIs, then validate the base
+mode before adding the renderer and
 visual options. Measure distinct frames/pacing, movement speed, timers, audio,
 cutscenes, FMVs, inventory, mirror/thermal views and room transitions. Validate
 lighting and host aspect separately from resolution labels. Revert through the

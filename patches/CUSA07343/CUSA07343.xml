@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <TitleID>
+    <ID>CUSA07343</ID>
+  </TitleID>
+  <Metadata Title="Resident Evil Code Veronica X" Name="Experimental external Sony boot configuration" Note="Requires a verified /data/cvx.cfg and /data/cvx-graphics/patches before enabling. Filename redirect only. Experimental." Author="Codex" PatchVer="0.1" AppVer="01.00" ImageBase="0x00400000" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x008fa205" Value="2f646174612f6376782e636667000000000000" />
+    </PatchList>
+  </Metadata>
+</Patch>

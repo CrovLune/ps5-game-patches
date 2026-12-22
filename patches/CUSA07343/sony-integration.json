@@ -1,0 +1,48 @@
+{
+  "status": "experimental; filename boot loader and memory/hook APIs verified on PS5; base30 testing pending",
+  "titleId": "CUSA07343",
+  "version": "01.00",
+  "guestSerial": "SLES-50306",
+  "bootstrap": {
+    "address": "00100008",
+    "original": "3C020038",
+    "api": "emu.AddEntryPointHook"
+  },
+  "payload": {
+    "start": "01E78000",
+    "endExclusive": "01E7B83C"
+  },
+  "bss": {
+    "start": "01E7B840",
+    "endExclusive": "01E9D520",
+    "buildSeen": "01E8C5E0",
+    "buildId": "99F69A2B"
+  },
+  "heapReservation": [
+    {
+      "address": "00100068",
+      "original": "3C0401E4",
+      "replacement": "3C0401EA"
+    },
+    {
+      "address": "00100070",
+      "original": "24844900",
+      "replacement": "2484D520"
+    }
+  ],
+  "guestElf": {
+    "entry": "00100008",
+    "loadStart": "00100000",
+    "fileSize": "00279280",
+    "memorySize": "01D44900",
+    "memoryEndExclusive": "01E44900"
+  },
+  "notes": [
+    "BSS limits and build identity decoded from the pinned release's state_check at 01E78000.",
+    "The game CRT clears BSS through 01E44900 and passes that address with size -1 to SetupHeap.",
+    "Reserve through 01E9D520 by changing only SetupHeap's A0 construction; leave original game BSS clearing intact.",
+    "The application syMalloc arena is a static BSS array; the separate kernel/libc heap also needs this reservation.",
+    "The entry-point callback writes payload and clears its BSS before writing entry branches. These future blocks must not yet be JIT compiled.",
+    "WriteMem32 and startup/JIT ordering require a real Sony boot test. Lua mocks do not establish emulator compatibility."
+  ]
+}
