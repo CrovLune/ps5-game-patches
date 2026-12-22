@@ -3,7 +3,10 @@
 The capture, disassembly, assembly and instruction-testing tools used for cheats
 also apply to executable patches for frame pacing, render settings and other game
 behavior. The patch still has to be identified and verified for each exact build.
-See the [tool inventory and setup](TOOLS.md).
+See the [tool inventory and setup](TOOLS.md). For PS2 guest games hosted by an
+emulator on PS5, use the [complete PS2-on-PS5 recipe](PS2-ON-PS5.md) and
+[case template](PS2_CASE_TEMPLATE.md): they cover the extra host/guest address,
+boot-loading, JIT, timing and allocation steps.
 
 ## Choose the intended output
 

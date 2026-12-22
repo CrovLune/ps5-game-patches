@@ -29,6 +29,7 @@ cheats can help create frame-rate and other game executable patches. See:
 
 - [Development workflow](docs/DEVELOPMENT.md): capture readable code, map addresses,
   trace settings/state transitions, build reversible candidates and verify output.
+- [PS2-on-PS5 recipe](docs/PS2-ON-PS5.md): the complete Sony-emulator workflow, actual tools, worked CVX60 commands and [new-case template](docs/PS2_CASE_TEMPLATE.md).
 - [Tool inventory and setup](docs/TOOLS.md): Python, Capstone, Unicorn, pytest,
   Clang/LLVM, the PS5 SDK, Docker and the existing console interfaces.
 - [SDK toolchain recipe](toolchain/README.md): use an existing image or build a

@@ -6,6 +6,8 @@ boot-time Lua candidates, offline tools and a filename-loader XML. The XML alone
 does not enable the graphics patch; it requires the prepared external config.
 The existing live health/ammo/save cheats were not changed during this work.
 
+For another PS2 game/emulator build, follow the [reusable end-to-end recipe](../../docs/PS2-ON-PS5.md) and [case template](../../docs/PS2_CASE_TEMPLATE.md). This folder supplies the worked implementation; its addresses and CVX60 renderer are game-specific.
+
 ## Enabled picture and motion profile
 
 1. Switch the PAL game from 50 Hz/25 logic updates to 480p/60 Hz and 30 updates.

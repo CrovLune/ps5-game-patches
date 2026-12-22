@@ -10,8 +10,9 @@ tools fit together.
 | Tool | Purpose | Availability |
 | --- | --- | --- |
 | Python 3.9+ | ELF inspection, patch verification, binary parsing and build helpers | [Python downloads](https://www.python.org/downloads/); the RE2 offline verifier uses only the standard library |
-| Capstone 5.0.7 | x86-64 disassembly and instruction boundaries | Pinned in `requirements-dev.txt`; [project](https://www.capstone-engine.org/) |
+| Capstone 5.0.7 | x86-64 and MIPS disassembly; R5900 decoding needs additional checks | Pinned in `requirements-dev.txt`; [project](https://www.capstone-engine.org/) |
 | Unicorn 2.1.4 | Execute original and modified instructions against synthetic objects | Pinned in `requirements-dev.txt`; [project](https://www.unicorn-engine.org/) |
+| Python unittest | PAL base/Sony integration tests and Lua mock harness | Python standard library |
 | pytest 8.4.2 | Offline behavioral tests when supplied by a case | Pinned in `requirements-dev.txt`; [docs](https://docs.pytest.org/) |
 | Python `struct`, `hashlib`, `json`, `xml.etree`, `urllib`, `ftplib`, `socket` | Parse ELF/trainer data, record hashes and communicate with existing console services | Standard library |
 | Clang / LLVM assembler | Assemble x86-64 replacement code and helpers | [LLVM releases](https://releases.llvm.org/); check the requested target support |
@@ -41,10 +42,12 @@ The setup checker is read-only. Default checks require Git and the analysis Pyth
 packages. Other host commands are reported as optional because they are needed
 only for particular development stages. It does not install or start services.
 
-The [Code Veronica candidate](../patches/CUSA07343/README.md) additionally checks
-MIPS arithmetic, readable guest ELF address mapping, generated Lua and mocked
-clock hooks. It audits the pinned public CVX60 PAL release without executing it.
-Neither its code builder nor its audit tool deploys anything to a console.
+The [Code Veronica tools](../patches/CUSA07343/README.md) check MIPS arithmetic,
+readable guest ELF address mapping, generated Lua and mocked clock hooks. The
+release audit does not execute the renderer; a separate MIPS64 test executes its
+state initializer. The combined profile was then tested on the PS5. Neither the
+builder nor audit tool deploys to a console. Follow the [complete PS2-on-PS5
+recipe](PS2-ON-PS5.md) and [case template](PS2_CASE_TEMPLATE.md) for a new title.
 
 `prospero-clang` and the target SDK are separate prerequisites; cloning this
 repository installs neither. A previously used local Docker image was named
@@ -103,7 +106,7 @@ This tool checks for memory-dump layout, including executable segments whose
 an installable encrypted/signed executable. RE3 has an installable XML definition
 in this repository, but no dedicated offline ELF-writing helper here.
 
-## Sony PS2 Classics Lua candidates
+## Sony PS2 Classics Lua workflow
 
 [Code Veronica's builder](../patches/CUSA07343/sony_cvx60.py) uses Python 3.9+,
 the pinned external CVX60 PAL release and an owned PAL RAM capture. Lua and `luac`
