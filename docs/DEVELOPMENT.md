@@ -52,7 +52,9 @@ and preserve the existing title config. Startup display initialization must be
 patched before execution; matching changed RAM after JIT compilation does not
 prove the compiled code uses it. The [Code Veronica case](../patches/CUSA07343/README.md)
 records a filename-only native XML redirect that successfully loads an external
-Sony Lua config. Its graphics behavior still needs separate validation. For code
+Sony Lua config. Its current-scene renderer/clock rates and widescreen profile
+were then [validated separately](../patches/CUSA07343/sony-live-verification.json).
+For code
 outside the guest ELF, empty RAM alone is insufficient: inspect BSS, stack and heap
 boundaries, reserve the allocation and initialize payload/state before entry
 branches. Prefer the emulator's documented ELF-entry callback over a mid-game

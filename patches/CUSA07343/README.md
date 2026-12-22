@@ -1,26 +1,48 @@
-# Code Veronica X PAL — 30 FPS candidate and CVX60 quality profile
+# Code Veronica X PAL — Sony CVX60, widescreen and low blur
 
-**Graphics experimental; filename boot loader verified on the PS5.** Target:
-CUSA07343 01.00, PS2 guest SLES-50306, PCSX2 CRC 6EA9DDA9. This folder contains a
+**Installed and tested on the PS5 in the current saved scene.** Target:
+CUSA07343 01.00, PS2 guest SLES-50306, PCSX2 CRC 6EA9DDA9. This folder contains
 boot-time Lua candidates, offline tools and a filename-loader XML. The XML alone
 does not enable the graphics patch; it requires the prepared external config.
 The existing live health/ammo/save cheats were not changed during this work.
 
-## Proposed picture and motion profile
+## Enabled picture and motion profile
 
 1. Switch the PAL game from 50 Hz/25 logic updates to 480p/60 Hz and 30 updates.
 2. Keep play time and event countdowns at 50 PAL units/second for save compatibility.
 3. Integrate the separate CVX60 interpolated renderer for a 60 FPS presentation while
-   retaining 30 Hz game logic. A guarded Sony startup candidate is implemented;
-   its runtime behavior is not yet validated.
+   retaining 30 Hz game logic. The guarded Sony startup integration and renderer
+   executed successfully on the PS5.
 4. Use the proper PAL widescreen/FMV fixes with host 16:9 output, reduce motion blur,
-   retain fog and the original lighting fix, and test actual output for artifacts.
+   retain fog and the original lighting fix. The user confirmed the combined
+   profile loads and works.
 
-[quality-profile.json](quality-profile.json) records the intended combination,
+[quality-profile.json](quality-profile.json) records the enabled combination,
 verified PAL words, source credits and limits. The installed emulator advertises
 only `none` and `2x2` for --gs-uprender. There is no verified 4x4/4K internal-render
 path for this build; the candidate does not invent one. HD texture replacement is
 a PCSX2 feature and has no verified import path in this Sony emulator.
+
+## PS5 results
+
+[sony-live-verification.json](sony-live-verification.json) records the exact scope,
+settings and hashes. Nine read-only samples over **23.994 seconds** of ordinary
+same-room gameplay measured:
+
+| Counter | Result |
+| --- | --- |
+| CVX60 custom renderer swaps | **59.85/s** (1,436 swaps) |
+| Interpolated extra-frame ticks | **29.92/s** (718 ticks) |
+| PAL play-clock units | **49.85/s** (1,196 units; target about 50) |
+| Late-frame, vanilla or camera-cut fallbacks in this window | **0** |
+
+The three widescreen data values read back correctly and the user confirmed
+"Loaded and works!" for the combined profile. This is internal-counter timing,
+not a distinct-frame HDMI capture or a whole-game performance guarantee.
+Sony's JIT replacements leave all 57 raw base opcodes unchanged; readback found
+zero unexpected words. The low-blur opcode likewise remains stock in raw RAM.
+The profile registers its replacement with `eeInsnReplace`; runtime observation
+and JIT-aware evidence must be distinguished from raw memory edits.
 
 ## 30 FPS base implementation
 
@@ -48,7 +70,8 @@ Two managed Lua callbacks avoid allocating a new guest code cave:
 The callbacks run only when the game's GS parameter reports mode 0x50. In PAL mode
 they leave the original operations alone. The mode parameter address was derived
 from the captured GetGsGParam function. This is a request/state check, not proof
-that the host accepted the intended refresh mode. Timing must still be measured.
+that the host accepted the intended refresh mode. The live counter measurement
+below separately verifies the renderer and clock rates.
 
 The 900/9000-tick floating constants update both LUI and ORI halves. Updating only
 the high half would leave a different float. The tests check exact decoded values.
@@ -87,12 +110,14 @@ continues. Re-entering the CRT in the same process is deliberately unsupported.
 This depends on Sony running the entry-point callback before future blocks are JIT
 compiled. Lua mocks prove ordering in our script, not that emulator behavior.
 A PCSX2 patch=1 operation is not automatically a safe mid-game WriteMem32 call.
-The candidate must be cold-boot tested before being described as a working port.
+The PS5 cold-boot test confirmed this ordering through complete startup readbacks
+and subsequent execution of the interpolated renderer. The tests do not establish
+that an unrelated Sony emulator/build has the same behavior.
 
 The CVX60 source separates 30 Hz logic from an extra draw pass and interpolation.
 Its documented limitations include some 30 FPS views/effects and approximately
-one frame of added display latency. Neither its runtime behavior nor its complete
-interaction with the Lua clock callbacks has been verified on Sony's emulator.
+one frame of added display latency. Current-scene gameplay and the play-clock
+interaction were measured on Sony's emulator; a full-game regression is not claimed.
 
 ## Build and verification
 
@@ -129,7 +154,7 @@ writes, heap reservation, guarded widescreen updates, repeat-boot rejection and
 the actual release's MIPS64 state initializer. All thirteen tests passed with the
 external verified PAL capture and pinned CVX60 release.
 
-## Deployment and next validation
+## Deployment and tested scope
 
 Boot/display edits must run before Ps2Init and before the relevant code is compiled.
 A mid-game cheat is not a verified way to change the current video mode.
@@ -138,16 +163,16 @@ the no-graphics API probe, staged testing and rollback. ShadowMount+ 1.7beta12's
 existing file-overlay service is reachable, but its first app0 overlay test left
 the stock Lua visible. The native filename-only fallback subsequently loaded the
 probe successfully on the PS5, and all required memory/register/hook/aspect APIs
-reported functions. The base30 profile is staged for its first gameplay test.
+reported functions. Separate cold boots then passed the base30, isolated CVX60
+and final CVX60/widescreen/low-blur stages.
 Original package files are untouched. Do not copy Lua into the
 native PS5 XML folder or overwrite the installed app0 configuration.
 
-Next steps are to verify the boot probe and actual APIs, then validate the base
-mode before adding the renderer and
-visual options. Measure distinct frames/pacing, movement speed, timers, audio,
-cutscenes, FMVs, inventory, mirror/thermal views and room transitions. Validate
-lighting and host aspect separately from resolution labels. Revert through the
-same supported boot-loading mechanism and relaunch if validation fails.
+The current saved scene, startup/load behavior, audio and combined picture were
+checked with the user, and internal render/clock rates were sampled during
+gameplay. Room transitions, every cutscene/FMV, timed events and mirror/thermal
+paths were not individually regression-tested. These results do not imply that
+every view renders at 60 FPS. Use the documented rollback if a later scene fails.
 
 ## Available PCSX2 patches and credits
 
@@ -157,7 +182,7 @@ same supported boot-loading mechanism and relaunch if validation fails.
 | Progressive/no-interlacing | Yes | felixthecat1970; base for the 60 Hz/30 FPS candidate |
 | Door skip | Yes | Kapdap community patch |
 | Difficulty/mode selection | Yes | Kapdap community patch |
-| CVX60 interpolated 60 FPS | Yes, PCSX2 release | Separate renderer; Sony port not tested |
+| CVX60 interpolated 60 FPS | Yes | Sony integration tested; current-scene internal swap rate about 60/s |
 | Motion blur, fog, font and UV fixes | US release | Frozen Burnside; not drop-in PAL patches. One PAL blur counterpart is identified in our profile |
 
 Sources:

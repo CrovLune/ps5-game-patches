@@ -26,7 +26,8 @@ def plan(image, pnach):
     hi = int(integration['bss']['endExclusive'], 16)
     if any(image[lo:hi]):
         raise ValueError('CVX60 allocation is not empty in this baseline')
-    return {'status': 'experimental-not-PS5-validated', 'base': base, 'core': core,
+    return {'status': 'generated-not-deployed-by-this-tool',
+            'referenceLiveReport': 'sony-live-verification.json', 'base': base, 'core': core,
             'integration': integration, 'quality': quality}
 
 
@@ -51,7 +52,7 @@ assert(type(ee.ReadMem32) == "function" and type(ee.WriteMem32) == "function", "
     if renderer == 'cvx60':
         header += 'assert(type(emu.AddEntryPointHook) == "function", "entry-point API unavailable")\n'
     if widescreen:
-        header += 'assert(type(emu.SetDisplayAspectWide) == "function", "host aspect API unavailable")\nemu.SetDisplayAspectWide()\n'
+        header += 'assert(type(emu.SetDisplayAspectWide) == "function" and type(emu.AddVsyncHook) == "function", "host aspect/vsync API unavailable")\nemu.SetDisplayAspectWide()\n'
     # Check extra APIs before registering the base edits.
     source = source.replace('\neeInsnReplace(', header + '\neeInsnReplace(', 1)
     if blur != 'stock':
@@ -64,9 +65,10 @@ assert(type(ee.ReadMem32) == "function" and type(ee.WriteMem32) == "function", "
             visual += ('    if ee.ReadMem32(0x%s) == 0x%s then ee.WriteMem32(0x%s, 0x%s) end\n' %
                        (item['address'], item['original'], item['address'], item['replacement']))
     visual += 'end\n'
+    if widescreen:
+        # Unlike the play clock, this also runs in menus and startup FMVs.
+        visual += 'emu.AddVsyncHook(updateVisuals)\n'
     source = source.replace('-- 60 vblanks/s', visual + '-- 60 vblanks/s', 1)
-    source = source.replace('ee.AddHook(0x002E8B44, 0x24630001, function()\n',
-                            'ee.AddHook(0x002E8B44, 0x24630001, function()\n    updateVisuals()\n', 1)
     if renderer == 'cvx60':
         integration = report['integration']
         rows = parse(pnach.decode('utf-8-sig'))

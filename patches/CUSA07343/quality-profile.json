@@ -1,5 +1,5 @@
 {
-  "status": "experimental-not-applied",
+  "status": "installed-and-tested-current-scene",
   "titleId": "CUSA07343",
   "version": "01.00",
   "guestSerial": "SLES-50306",
@@ -9,7 +9,7 @@
     "targetFps": 60,
     "logicHz": 30,
     "component": "CVX60 v2.0 PAL interpolated renderer",
-    "state": "Sony startup integration built; heap/BSS and ordering tested offline; real boot pending",
+    "state": "Sony entry-point bootstrap, heap reservation and interpolated renderer tested on PS5",
     "release": "https://github.com/NobodyCatchMe-AZ92/CVX60---60fps-Patch-for-Resident-Evil-CODE-Veronica-PS2-and-GC/releases/tag/v2.0",
     "archiveSha256": "3e3b08bfa666c0f1f22cbdd47a9d03dd72a4d489a94689d5a4cc4917fc79eb5f",
     "extraDisplayLatencyMsApprox": 16
@@ -35,11 +35,11 @@
       }
     ],
     "source": "https://github.com/PCSX2/pcsx2_patches/blob/9390265b07318fa491c91209b86cca17ccf78820/patches/SLES-50306_6EA9DDA9.pnach",
-    "status": "PAL data verified; Sony host-aspect API exposed by live probe; widescreen behavior untested"
+    "status": "Host API executed; all three PAL data readbacks correct; user confirmed final picture works"
   },
   "motionBlur": {
     "default": "low",
-    "status": "PAL candidate, not live tested",
+    "status": "PAL low-blur JIT replacement enabled; user confirmed combined profile works; raw opcode remains original",
     "address": "002D2BD4",
     "original": "24020060",
     "variants": {
@@ -49,7 +49,7 @@
     },
     "source": "https://github.com/fmil95/cvxpacchi",
     "method": "PAL PS2_swap counterpart, matching original immediate and surrounding blend path; preserves rendering passes",
-    "preferredForCleanPicture": "off; low is the comparison/fallback profile"
+    "preferredForCleanPicture": "low is the validated profile; off remains an untested comparison option"
   },
   "resolution": {
     "current": "2x2",
@@ -66,6 +66,10 @@
     "status": "PCSX2 feature; no verified import path for installed Sony emulator"
   },
   "requiresColdBoot": true,
-  "integrationStatus": "Filename-only PS Patch System loader passed a real Sony API probe. The base30 profile is staged for its first gameplay test. Combined CVX60/heap initialization, guarded widescreen and low blur pass offline tests but are not yet console validated.",
-  "validatedForRoutineUse": false
+  "integrationStatus": "Base30, isolated CVX60 and final CVX60/16:9/low-blur stages loaded normally. Final gameplay measured 59.85 custom swaps/s, 29.92 extra ticks/s and 49.85 PAL clock units/s with no late-frame fallback in a 24-second window.",
+  "liveValidation": {
+    "scope": "current saved scene and startup/load",
+    "report": "sony-live-verification.json",
+    "fullGameRegression": false
+  }
 }

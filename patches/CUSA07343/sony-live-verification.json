@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-22",
+  "status": "PS5 boot and current-scene gameplay verified",
+  "titleId": "CUSA07343",
+  "version": "01.00",
+  "guestSerial": "SLES-50306",
+  "crc": "6EA9DDA9",
+  "profile": {
+    "renderer": "CVX60 v2.0 PAL",
+    "widescreen": "16:9",
+    "motionBlur": "low",
+    "uprender": "2x2",
+    "upscale": "EdgeSmooth",
+    "lightingFix": "stock clipScissors",
+    "fog": "stock"
+  },
+  "bootLoader": {
+    "method": "PS Patch System native filename redirect to copied external text config",
+    "moduleOffset": "004FA205",
+    "probeReachedMainFrame": true,
+    "requiredApisExposed": true,
+    "entryPointCallbackExecuted": true,
+    "originalPackageChanged": false
+  },
+  "stages": [
+    {
+      "profile": "base30 / 4:3 / stock blur",
+      "userConfirmedNormalLoadPictureAudio": true,
+      "gsWord": "00500000"
+    },
+    {
+      "profile": "CVX60 / 4:3 / stock blur",
+      "userConfirmedNormalLoad": true,
+      "bootstrapPayloadAndEntryReadbacksPassed": true
+    },
+    {
+      "profile": "CVX60 / 16:9 / low blur",
+      "userConfirmed": "Loaded and works!",
+      "widescreenDataReadbacks": [
+        "3F400000",
+        "01AA0280",
+        "000C0000"
+      ],
+      "gsWord": "00500000",
+      "cvxBuild": "99F69A2B",
+      "heapWords": [
+        "3C0401EA",
+        "2484D520"
+      ]
+    }
+  ],
+  "measurement": {
+    "method": "Nine read-only internal-counter snapshots, host monotonic timing, one room during gameplay",
+    "samples": 9,
+    "seconds": 23.99360812501982,
+    "customSwapDelta": 1436,
+    "extraTickDelta": 718,
+    "playUnitDelta": 1196,
+    "customSwapsPerSecond": 59.8492728779121,
+    "extraTicksPerSecond": 29.92463643895605,
+    "playUnitsPerSecond": 49.8466088871747,
+    "lateTickDelta": 0,
+    "vanillaTickDelta": 0,
+    "cameraCutTickDelta": 0,
+    "distinctHdmiFramesCaptured": false
+  },
+  "jitEvidence": {
+    "baseRawWordsStillOriginal": 57,
+    "unexpectedBaseRawWords": 0,
+    "note": "Sony instruction replacements operate in the JIT. Raw original words do not imply failure; low-blur registration likewise does not change its raw guest opcode."
+  },
+  "offlineTestsPassed": 13,
+  "finalLuaSha256": "4ced08dd30b40d5931f8ca082a293645fed1025fc7ff684079f649ea0fdd2979",
+  "externalConfigSha256": "65e1a008b7c65d4f9ab3def2f3f8c27af42618644b86d625edae61aac46a9750",
+  "scopeLimits": [
+    "Current saved scene and boot/load tested, not a full-game regression",
+    "Internal swap counts are not a distinct-frame HDMI capture",
+    "Inventory/maps, mirrors, thermal views and some effects intentionally retain 30 FPS paths in CVX60",
+    "Approximately one frame of display latency is an upstream CVX60 tradeoff"
+  ],
+  "reproducibility": {
+    "regeneratedLuaMatchesDeployedBytes": true,
+    "finalRemoteProfileAndSelectorReadbacksExact": true,
+    "filenameLoaderStillEnabled": true,
+    "stockPackageTextFilesStillOriginal": true
+  }
+}

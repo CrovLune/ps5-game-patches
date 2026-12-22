@@ -1,9 +1,9 @@
 # Sony boot loading and staged CVX60 testing
 
-Status: combined candidate built and tested offline; no graphics changes installed
-or FPS measurement completed on the PS5 yet. The initial file-overlay probe did
-not load. The filename-only native patch fallback subsequently loaded the probe
-successfully, reached the main menu, and exposed the required Lua APIs.
+Status: combined CVX60/16:9/low-blur profile installed and tested on the PS5.
+The user confirmed normal loading and picture/audio. Internal-counter sampling
+measured 59.85 custom swaps/s over 23.994 seconds, with no late-frame fallbacks.
+[Exact evidence and limits](sony-live-verification.json).
 
 ## File loading
 
@@ -88,8 +88,9 @@ graphics instructions or replace the currently loaded script during play.
 | Final picture | `--renderer cvx60 --blur low` | Host 16:9 plus correct game FOV/FMV geometry; reduced blur and preserved lighting |
 
 The final profile uses guarded data writes for the three official PAL widescreen
-values. It reapplies them at the play-clock callback only when their original
-values are present; unknown third-party values remain untouched. Low blur changes
+values. An emulator Vsync hook reapplies them only when their original values
+are present, including menus/startup FMVs where the gameplay play clock is idle;
+unknown third-party values remain untouched. Low blur changes
 the verified PAL blend-alpha instruction from 0x60 to 0x70 without skipping passes.
 Stock fog, clipScissors and 2x2/EdgeSmooth remain in place. `--blur off` is a later
 comparison option, not an already-validated improvement.
@@ -116,6 +117,36 @@ The guest heap reservation, payload and code changes live only in that process.
 A fresh process with the filename patch disabled restores stock behavior. Existing separate
 CheatRunner health/ammo/save cheats are not edited by this graphics procedure.
 
+## Reuse and profile selection
+
+The external files and XML selection persist on disk. Each new game process
+reloads the selected profile before guest execution. A fresh console session
+still requires the existing patch manager and a working sandbox `/data` alias;
+this work did not configure console-wide payload autostart. This session used
+ShadowMount's alias; PS Patch System also documents a sandbox-data mount feature.
+
+The deployed profile layout is:
+
+```
+/data/cvx.cfg                         # selects quality; read at next game boot
+/data/cvx-graphics/patches/            # known-working no-graphics probe + stock CLI
+/data/cvx-graphics/base30/             # base30, 4:3, stock blur
+/data/cvx-graphics/cvx60/              # CVX60, 4:3, stock blur
+/data/cvx-graphics/quality/            # CVX60, 16:9, low blur (current)
+```
+
+Each directory contains `SLES-50306_config.lua` and the unchanged stock
+`SLES-50306_cli.conf`. Generate a selector from the owned stock config:
+
+```sh
+python3 patches/CUSA07343/sony_config.py /external/config-emu-ps4.txt \
+  --profile-path /data/cvx-graphics/quality --output /external/new-cvx.cfg
+```
+
+Upload to a separate temporary `/data` filename, verify it, then rename it to
+`/data/cvx.cfg`. The running script stays unchanged; selection takes effect on
+the next normal game relaunch. Keep the known-working probe available for recovery.
+
 ## Verification completed
 
 All 13 offline tests passed with the pinned release and verified PAL capture.
@@ -123,5 +154,10 @@ Both base-only and CVX60 Lua output passed `luac -p`. The actual CVX60 state-che
 routine ran under MIPS64 emulation and cleared exactly its declared BSS, preserved
 adjacent memory and kept state on a second same-build call. Lua execution tests
 confirmed initialization ordering, original-word/occupied-memory refusal, heap
-reservation, entry-readback failure rollback and guarded aspect updates. Runtime APIs, startup/JIT ordering and
-the picture/motion checklist remain real-console checks.
+reservation, entry-readback failure rollback and guarded aspect updates without
+requiring the play-clock hook. Real PS5 tests then confirmed the loader/API probe,
+base30 startup, CVX60 initialization/heap reservation, final widescreen readbacks
+and user-observed normal gameplay/audio. Nine same-room gameplay snapshots
+measured 1,436 custom swaps, 718 extra-frame ticks and 1,196 PAL play units over
+23.994 seconds, with zero late/vanilla/camera-cut fallback ticks in that window.
+This is not a distinct-frame HDMI capture; broader scene/FMV regression remains.

@@ -1,5 +1,5 @@
 {
-  "status": "experimental; filename boot loader and memory/hook APIs verified on PS5; base30 testing pending",
+  "status": "PS5 entry-point bootstrap and current-scene gameplay verified",
   "titleId": "CUSA07343",
   "version": "01.00",
   "guestSerial": "SLES-50306",
@@ -43,6 +43,7 @@
     "Reserve through 01E9D520 by changing only SetupHeap's A0 construction; leave original game BSS clearing intact.",
     "The application syMalloc arena is a static BSS array; the separate kernel/libc heap also needs this reservation.",
     "The entry-point callback writes payload and clears its BSS before writing entry branches. These future blocks must not yet be JIT compiled.",
-    "WriteMem32 and startup/JIT ordering require a real Sony boot test. Lua mocks do not establish emulator compatibility."
-  ]
+    "WriteMem32 and startup/JIT ordering passed the real CUSA07343 01.00 boot test. Lua mocks alone would not have established emulator compatibility."
+  ],
+  "liveReport": "sony-live-verification.json"
 }

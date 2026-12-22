@@ -31,10 +31,12 @@ class IntegrationTests(unittest.TestCase):
         setup = 'local memory = {' + ','.join('[0x%X]=0x%X' % row for row in originals) + '}\n'
         setup += '''
 local hooks, writes, last = {}, {}, {}
+local vsync
 local regs = {[3]=10, [5]=10}
 function apiRequest(v) assert(v == 0.1) end
 function getEmuObject() return {
  SetGsTitleFix=function() end, SetDisplayAspectWide=function() end,
+ AddVsyncHook=function(callback) assert(not vsync); vsync=callback end,
  AddEntryPointHook=function(callback) assert(not hooks[0x100008]); hooks[0x100008]=callback end
 } end
 function eeInsnReplace(a, old, new) end -- loader registration; not runtime writes
@@ -58,11 +60,11 @@ assert(memory[0x1e7b83c] == 0 and memory[0x1e9d51c] == 0)
 assert(last[0x1e7b838] < last[0x100068])
 assert(last[0x1e9d51c] < last[0x100068])
 assert(last[0x100070] < last[0x12b430])
-hooks[0x2e8b44]()
+vsync() -- widescreen must work without the gameplay-only clock hook
 assert(memory[0x1140300] == 0x3f400000)
 assert(memory[0x1e394c0] == 0x01aa0280 and memory[0x1e394c4] == 0x000c0000)
 memory[0x1140300] = 123 -- an unknown third-party value must be preserved
-hooks[0x2e8b44]()
+vsync()
 assert(memory[0x1140300] == 123)
 local count = #writes
 assert(not pcall(hooks[0x100008])) -- no unsafe in-process reset
