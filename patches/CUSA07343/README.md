@@ -158,12 +158,14 @@ external verified PAL capture and pinned CVX60 release.
 
 Boot/display edits must run before Ps2Init and before the relevant code is compiled.
 A mid-game cheat is not a verified way to change the current video mode.
-[Sony boot loading](SONY-BOOT.md) describes the per-title plain-text overlay route,
-the no-graphics API probe, staged testing and rollback. ShadowMount+ 1.7beta12's
-existing file-overlay service is reachable, but its first app0 overlay test left
-the stock Lua visible. The native filename-only fallback subsequently loaded the
-probe successfully on the PS5, and all required memory/register/hook/aspect APIs
-reported functions. Separate cold boots then passed the base30, isolated CVX60
+[Sony boot loading](SONY-BOOT.md) describes the working PS Patch System filename
+redirect, external config, no-graphics probe, staged testing and rollback.
+PS Patch System documents its own sandbox `/data` mount; ShadowMount is unnecessary
+when that works. The measured session had both services running, so standalone
+PS Patch System startup remains to be isolated locally. The earlier ShadowMount
+file-overlay attempt failed and is retained only as history. The filename redirect
+loaded the probe successfully, exposing the required memory/register/hook/aspect
+APIs. Separate cold boots then passed the base30, isolated CVX60
 and final CVX60/widescreen/low-blur stages.
 Original package files are untouched. Do not copy Lua into the
 native PS5 XML folder or overwrite the installed app0 configuration.

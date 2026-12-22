@@ -5,34 +5,42 @@ The user confirmed normal loading and picture/audio. Internal-counter sampling
 measured 59.85 custom swaps/s over 23.994 seconds, with no late-frame fallbacks.
 [Exact evidence and limits](sony-live-verification.json).
 
+## Normal startup: PS Patch System
+
+Use **PS Patch System** as the graphics loader. Its
+[upstream documentation](https://github.com/illusionyy/ps-patch-system#features)
+includes mounting `/data` inside the game sandbox. **ShadowMount is unnecessary
+when that mount works.** The final CVX60 loader does not use ShadowMount's
+backports or package-file overlays. CheatRunner is separate and is needed only
+for the optional health/ammo/save cheats and our diagnostic reader.
+
+1. Start the normal console environment and **PS Patch System**.
+2. Keep the existing external config/profile files in place and the CUSA07343
+   filename-loader entry enabled in the patch manager's **PS4** tab.
+3. Launch Code Veronica normally. No graphics selection is needed in CheatRunner.
+
+**Dependency-test status:** the measured session had both PS Patch System and
+ShadowMount running. PS Patch System-only startup has not yet been isolated on
+this console; its documented mount support is not the same as a completed local
+single-service test.
+
+To validate the smaller setup, use the next normal console startup without
+starting ShadowMount. Start PS Patch System, launch the game, and check new
+`runtime.log` entries from that launch for the selected profile and successful
+CVX60 initialization. Confirm the sandbox `/data` path is accessible and the save
+loads normally. If this succeeds, leave ShadowMount off for this graphics setup.
+If `/data` is missing, diagnose PS Patch System's mount; ShadowMount is an optional
+fallback for the alias, not a required CVX60 component. Disable the filename-loader
+entry before attempting stock startup without a working `/data` mount. Do not
+remove an active game's mount to perform the isolation test.
+
 ## File loading
 
 The installed title loads `/app0/patches/SLES-50306_config.lua` and its title CLI
 file. Keep the original CLI and `config-emu-ps4.txt`: stock rendering is already
 2x2 with EdgeSmooth. No new native emulator or signed package is needed.
 
-An already-installed, functioning ShadowMount+ 1.7beta12 documents per-title
-plain-file overlays for installed packages whose app0 uses NSFS. Its fallback
-source is:
-
-```
-/data/homebrew/backports/CUSA07343/patches/SLES-50306_config.lua
-```
-
-This is intended to replace the game's view of its title Lua on the next launch. Its
-documented writable `/data` sandbox alias supplies the diagnostic log directory.
-See the [version-specific documentation](https://github.com/drakmor/ShadowMountPlus/blob/1.7beta12/README.md).
-The overlay service must already be working before continuing. Presence of an
-old debug log or an ELF on disk is insufficient; check the current service and
-fresh launch log. This procedure does not install or modify console enablement,
-kernel components, entitlements or package signatures.
-
-On the actual first test, `/data` was mounted into the game sandbox but the title
-Lua still matched the 234-byte stock file, and no probe log appeared. Therefore
-this direct app0 overlay route is **not established for this title**. Its NSFS-only
-precondition is relevant; don't assume support from the title ID prefix alone.
-
-The fallback uses the existing PS Patch System's executable XML support to change
+The working loader uses PS Patch System's executable XML support to change
 only the 19-byte native filename at module offset 0x004FA205 from
 `config-emu-ps4.txt` to `/data/cvx.cfg` plus zero padding. The live original matched
 at CUSA07343 01.00. The copied config changes only `--path-patches` to the external
@@ -43,12 +51,22 @@ widescreen APIs as functions and confirms the main-frame hook was reached. Stock
 PAL GS mode was 0x00030001 during this probe. This verifies the loader and API
 exposure; graphics behavior is a separate test.
 
+## Earlier file-overlay attempt (history)
+
+ShadowMount+ 1.7beta12's documented installed-package overlays require NSFS.
+The attempted source was
+`/data/homebrew/backports/CUSA07343/patches/SLES-50306_config.lua`.
+The sandbox `/data` alias appeared, but the game still saw its 234-byte stock Lua
+and produced no probe log. That route was abandoned and its probe file removed.
+It is not part of the working setup. The successful filename redirect above uses
+PS Patch System instead.
+
 ## Probe before graphics
 
 1. Read the current title/build from the existing CheatRunner service. Confirm
    CUSA07343 01.00 and SLES-50306; don't reuse an earlier process ID or module base.
 2. Close the game normally. Back up the stock title Lua and CLI outside Git.
-   Refuse to overwrite an unrelated existing overlay. Record the new overlay's hash.
+   Refuse to overwrite unrelated external config/profile files. Record transfer hashes.
 3. Create `/data/cvx-graphics/patches/`. Place [sony_boot_probe.lua](sony_boot_probe.lua)
    there as `SLES-50306_config.lua` alongside the unchanged stock title CLI.
    Use `sony_config.py` to copy the original config to an external output,
@@ -57,13 +75,13 @@ exposure; graphics behavior is a separate test.
    at `/data/user/patches/xml_orbis/CUSA07343.xml` (PS4 tab), then enable only its
    filename-loader entry. Do not put this CUSA XML in the PS5 XML folder.
 4. Launch normally and stop at the main menu. Read
-   `/data/cvx-graphics/boot-probe.log` and the fresh overlay launch log.
+   `/data/cvx-graphics/boot-probe.log` and fresh patch-manager launch diagnostics.
 5. Require `loaded probe v1`, the main-frame marker and the relevant APIs:
    `ReadMem16`, `ReadMem32`, `WriteMem32`, `AddHook`, a supported GPR getter/setter,
    `eeInsnReplace` and `SetDisplayAspectWide`. The probe does not alter graphics,
    inventory, saves or the game's instructions.
 
-If the log is absent, establish whether the file overlay and sandbox alias exist
+If the log is absent, establish whether the filename redirect and sandbox `/data` mount work
 before drawing conclusions about Lua APIs. The probe's `print` marker can also
 help if host file IO is unavailable. Do not enable the full candidate just because
 an FTP copy succeeded.
@@ -121,9 +139,9 @@ CheatRunner health/ammo/save cheats are not edited by this graphics procedure.
 
 The external files and XML selection persist on disk. Each new game process
 reloads the selected profile before guest execution. A fresh console session
-still requires the existing patch manager and a working sandbox `/data` alias;
-this work did not configure console-wide payload autostart. This session used
-ShadowMount's alias; PS Patch System also documents a sandbox-data mount feature.
+requires PS Patch System and its working sandbox `/data` mount. ShadowMount is
+not a prerequisite when that mount is available; see the dependency-test status
+above. This work did not configure console-wide payload autostart.
 
 The deployed profile layout is:
 

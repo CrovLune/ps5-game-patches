@@ -83,5 +83,17 @@
     "finalRemoteProfileAndSelectorReadbacksExact": true,
     "filenameLoaderStillEnabled": true,
     "stockPackageTextFilesStillOriginal": true
+  },
+  "dependencyValidation": {
+    "requiredCapability": "sandbox /data accessible at game startup",
+    "primaryProvider": "PS Patch System (upstream documented)",
+    "source": "https://github.com/illusionyy/ps-patch-system#features",
+    "shadowMountRequiredIfPrimaryMountWorks": false,
+    "psPatchSystemOnlyStartupTested": false,
+    "measuredSessionServices": [
+      "PS Patch System",
+      "ShadowMount+"
+    ],
+    "note": "The final filename loader does not use ShadowMount backports. Verify PS Patch System-only startup on a normal fresh session before marking the dependency isolation complete."
   }
 }

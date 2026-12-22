@@ -113,8 +113,11 @@ installed Sony emulator identifies itself as Lua 5.3. Generated scripts use only
 5.3-compatible syntax, but emulator API support still requires the boot probe.
 Host Lua bytecode is never deployed: only source text is transferred.
 
-FTP transfers a single per-title Lua overlay. An existing, working ShadowMount+
-1.7beta12 service supplies its documented file redirects and sandbox `/data`
-alias. CheatRunner supplies current title/build/launch identity; it is not the
-boot Lua loader. These are separate tools with separate evidence requirements.
+FTP transfers the external config and per-title Lua/CLI files. PS Patch System's
+filename-loader XML selects that config, and PS Patch System documents its own
+sandbox `/data` mount. ShadowMount is not required when that mount works; its
+package-file overlay was an abandoned approach in this case. The measured session
+had both services running, so a PS Patch System-only startup remains an explicit
+local verification step. CheatRunner supplies current title/build/launch identity
+and optional gameplay cheats; it is not the graphics boot loader.
 See [boot loading and rollback](../patches/CUSA07343/SONY-BOOT.md).
