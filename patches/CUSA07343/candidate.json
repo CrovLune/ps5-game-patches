@@ -1,0 +1,452 @@
+{
+  "schema": 1,
+  "name": "PAL 60 Hz / 30 FPS candidate",
+  "status": "experimental-unapplied",
+  "titleId": "CUSA07343",
+  "version": "01.00",
+  "guestSerial": "SLES-50306",
+  "pcsx2Crc": "6EA9DDA9",
+  "targetRefreshHz": 60,
+  "targetLogicFps": 30,
+  "originalRefreshHz": 50,
+  "originalLogicFps": 25,
+  "clockUnitsPerSecond": 50,
+  "gsModeAddress": "0030A392",
+  "gsModeValue": 80,
+  "bootOnly": true,
+  "measuredOnSonyEmulator": false,
+  "baseline": {
+    "kind": "32 MiB guest RAM capture",
+    "size": 33554432,
+    "sha256": "e1a0b503f5d9d3da870356a48c3f526430a1bd865be0e759088fcd572fbad498"
+  },
+  "edits": [
+    {
+      "address": "001002F4",
+      "original": "14A40029",
+      "replacement": "10A40029",
+      "group": "progressive-60hz",
+      "note": "Full-word normalization of felixthecat1970 progressive setup"
+    },
+    {
+      "address": "0010030C",
+      "original": "260209FF",
+      "replacement": "260202D0",
+      "group": "progressive-60hz",
+      "note": "Full-word normalization of felixthecat1970 progressive setup"
+    },
+    {
+      "address": "00100370",
+      "original": "26450019",
+      "replacement": "26450023",
+      "group": "progressive-60hz",
+      "note": "Full-word normalization of felixthecat1970 progressive setup"
+    },
+    {
+      "address": "00100398",
+      "original": "64E3027C",
+      "replacement": "64E30134",
+      "group": "progressive-60hz",
+      "note": "Full-word normalization of felixthecat1970 progressive setup"
+    },
+    {
+      "address": "00132510",
+      "original": "3C023F88",
+      "replacement": "3C023F80",
+      "group": "aspect",
+      "note": "PAL 1.07 vertical aspect -> 1.0"
+    },
+    {
+      "address": "00132514",
+      "original": "3442F5C3",
+      "replacement": "00000000",
+      "group": "aspect",
+      "note": "remove fraction ORI"
+    },
+    {
+      "address": "00132B5C",
+      "original": "3C023F88",
+      "replacement": "3C023F80",
+      "group": "aspect",
+      "note": "PAL 1.07 vertical aspect -> 1.0"
+    },
+    {
+      "address": "00132B60",
+      "original": "3442F5C3",
+      "replacement": "00000000",
+      "group": "aspect",
+      "note": "remove fraction ORI"
+    },
+    {
+      "address": "00137224",
+      "original": "28632328",
+      "replacement": "28632A30",
+      "group": "timing-constants",
+      "note": "screensaver idle 9000 -> 10800"
+    },
+    {
+      "address": "0013AEA4",
+      "original": "2841001A",
+      "replacement": "2841001F",
+      "group": "timing-constants",
+      "note": "tick bound 26 -> 31"
+    },
+    {
+      "address": "0013CA84",
+      "original": "284100FB",
+      "replacement": "2841012D",
+      "group": "timing-constants",
+      "note": "tick bound 251 -> 301"
+    },
+    {
+      "address": "00294C20",
+      "original": "00062080",
+      "replacement": "00062100",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r6, output r4)"
+    },
+    {
+      "address": "00294C24",
+      "original": "00863021",
+      "replacement": "00862023",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r6, output r4)"
+    },
+    {
+      "address": "00294C28",
+      "original": "00062080",
+      "replacement": "00042040",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r6, output r4)"
+    },
+    {
+      "address": "00294C2C",
+      "original": "00C42021",
+      "replacement": "00000000",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r6, output r4)"
+    },
+    {
+      "address": "00294E20",
+      "original": "00062080",
+      "replacement": "00062100",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r6, output r4)"
+    },
+    {
+      "address": "00294E24",
+      "original": "00863021",
+      "replacement": "00862023",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r6, output r4)"
+    },
+    {
+      "address": "00294E28",
+      "original": "00062080",
+      "replacement": "00042040",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r6, output r4)"
+    },
+    {
+      "address": "00294E2C",
+      "original": "00C42021",
+      "replacement": "00000000",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r6, output r4)"
+    },
+    {
+      "address": "00296DE4",
+      "original": "00062080",
+      "replacement": "00062100",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r6, output r4)"
+    },
+    {
+      "address": "00296DE8",
+      "original": "00863021",
+      "replacement": "00862023",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r6, output r4)"
+    },
+    {
+      "address": "00296DEC",
+      "original": "00062080",
+      "replacement": "00042040",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r6, output r4)"
+    },
+    {
+      "address": "00296DF0",
+      "original": "00C42021",
+      "replacement": "00000000",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r6, output r4)"
+    },
+    {
+      "address": "0029B9B4",
+      "original": "00041880",
+      "replacement": "00041900",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r4, output r3)"
+    },
+    {
+      "address": "0029B9B8",
+      "original": "00642021",
+      "replacement": "00641823",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r4, output r3)"
+    },
+    {
+      "address": "0029B9BC",
+      "original": "00041880",
+      "replacement": "00031840",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r4, output r3)"
+    },
+    {
+      "address": "0029B9C0",
+      "original": "00831821",
+      "replacement": "00000000",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r4, output r3)"
+    },
+    {
+      "address": "0029BCFC",
+      "original": "24070025",
+      "replacement": "2407002A",
+      "group": "timing-constants",
+      "note": "room fade-in 37 -> 42"
+    },
+    {
+      "address": "0029C618",
+      "original": "24020019",
+      "replacement": "2402001E",
+      "group": "timing-constants",
+      "note": "movie fade 25 -> 30"
+    },
+    {
+      "address": "0029CBD0",
+      "original": "24030001",
+      "replacement": "0000182D",
+      "group": "progressive-60hz",
+      "note": "Full-word normalization of felixthecat1970 progressive setup"
+    },
+    {
+      "address": "002B4A2C",
+      "original": "3C023F88",
+      "replacement": "3C023F80",
+      "group": "aspect",
+      "note": "PAL 1.07 vertical aspect -> 1.0"
+    },
+    {
+      "address": "002B4A30",
+      "original": "3442F5C3",
+      "replacement": "00000000",
+      "group": "aspect",
+      "note": "remove fraction ORI"
+    },
+    {
+      "address": "002B7994",
+      "original": "3C023F88",
+      "replacement": "3C023F80",
+      "group": "aspect",
+      "note": "PAL 1.07 vertical aspect -> 1.0"
+    },
+    {
+      "address": "002B7998",
+      "original": "3442F5C3",
+      "replacement": "00000000",
+      "group": "aspect",
+      "note": "remove fraction ORI"
+    },
+    {
+      "address": "002B8298",
+      "original": "3C023F88",
+      "replacement": "3C023F80",
+      "group": "aspect",
+      "note": "PAL 1.07 vertical aspect -> 1.0"
+    },
+    {
+      "address": "002B829C",
+      "original": "3442F5C3",
+      "replacement": "00000000",
+      "group": "aspect",
+      "note": "remove fraction ORI"
+    },
+    {
+      "address": "002C7A3C",
+      "original": "00031080",
+      "replacement": "00031100",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r3, output r2)"
+    },
+    {
+      "address": "002C7A40",
+      "original": "00431821",
+      "replacement": "00431023",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r3, output r2)"
+    },
+    {
+      "address": "002C7A44",
+      "original": "00031080",
+      "replacement": "00021040",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r3, output r2)"
+    },
+    {
+      "address": "002C7A48",
+      "original": "00621021",
+      "replacement": "00000000",
+      "group": "fade-arithmetic",
+      "note": "30*n fade ticks (input r3, output r2)"
+    },
+    {
+      "address": "002C8328",
+      "original": "3C0345EA",
+      "replacement": "3C03460C",
+      "group": "timing-constants",
+      "note": "screensaver 7500 -> 9000 high half"
+    },
+    {
+      "address": "002C832C",
+      "original": "34636000",
+      "replacement": "3463A000",
+      "group": "timing-constants",
+      "note": "screensaver 7500 -> 9000 low half (must also be corrected)"
+    },
+    {
+      "address": "002C9AE4",
+      "original": "3C0242FA",
+      "replacement": "3C024316",
+      "group": "timing-constants",
+      "note": "logo duration 125 -> 150 high half"
+    },
+    {
+      "address": "002C9D24",
+      "original": "3C0242FA",
+      "replacement": "3C024316",
+      "group": "timing-constants",
+      "note": "logo duration 125 -> 150 high half"
+    },
+    {
+      "address": "002CB690",
+      "original": "3C02443B",
+      "replacement": "3C024461",
+      "group": "timing-constants",
+      "note": "title idle 750 -> 900 high half"
+    },
+    {
+      "address": "002CB694",
+      "original": "34438000",
+      "replacement": "34430000",
+      "group": "timing-constants",
+      "note": "title idle 750 -> 900 low half (must also be corrected)"
+    },
+    {
+      "address": "002D1B44",
+      "original": "28630032",
+      "replacement": "2863003C",
+      "group": "timing-constants",
+      "note": "FPS measurement 50 -> 60"
+    },
+    {
+      "address": "002D25D0",
+      "original": "24050001",
+      "replacement": "0000282D",
+      "group": "progressive-60hz",
+      "note": "Full-word normalization of felixthecat1970 progressive setup"
+    },
+    {
+      "address": "002D25D4",
+      "original": "24060003",
+      "replacement": "24060050",
+      "group": "progressive-60hz",
+      "note": "Full-word normalization of felixthecat1970 progressive setup"
+    },
+    {
+      "address": "002D25E0",
+      "original": "70003E28",
+      "replacement": "00000000",
+      "group": "progressive-60hz",
+      "note": "Full-word normalization of felixthecat1970 progressive setup"
+    },
+    {
+      "address": "002D2678",
+      "original": "3C0A0006",
+      "replacement": "3C0A0002",
+      "group": "progressive-60hz",
+      "note": "Full-word normalization of felixthecat1970 progressive setup"
+    },
+    {
+      "address": "002D267C",
+      "original": "3C01002A",
+      "replacement": "3C010082",
+      "group": "progressive-60hz",
+      "note": "Full-word normalization of felixthecat1970 progressive setup"
+    },
+    {
+      "address": "002D2680",
+      "original": "342CC000",
+      "replacement": "342C3000",
+      "group": "progressive-60hz",
+      "note": "Full-word normalization of felixthecat1970 progressive setup"
+    },
+    {
+      "address": "002D27CC",
+      "original": "3C010114",
+      "replacement": "0C0B49FD",
+      "group": "progressive-60hz",
+      "note": "Full-word normalization of felixthecat1970 progressive setup"
+    },
+    {
+      "address": "002D27D0",
+      "original": "8C2243C8",
+      "replacement": "00000000",
+      "group": "progressive-60hz",
+      "note": "Full-word normalization of felixthecat1970 progressive setup"
+    },
+    {
+      "address": "002D27FC",
+      "original": "AC2243F0",
+      "replacement": "00000000",
+      "group": "progressive-60hz",
+      "note": "Full-word normalization of felixthecat1970 progressive setup"
+    },
+    {
+      "address": "002F3D60",
+      "original": "1043FFFA",
+      "replacement": "1443FFFA",
+      "group": "progressive-60hz",
+      "note": "Full-word normalization of felixthecat1970 progressive setup"
+    }
+  ],
+  "hooks": [
+    {
+      "address": "002D1C2C",
+      "original": "ACC30000",
+      "kind": "event-countdown",
+      "note": "Before original store: v1=max(a1-step,0), with step cycling 2,2,2,2,1,1; preserve a1/a2."
+    },
+    {
+      "address": "002E8B44",
+      "original": "24630001",
+      "kind": "play-time",
+      "note": "Before increment, offset v1 by -1 every sixth 60Hz vblank."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://github.com/PCSX2/pcsx2_patches/blob/9390265b07318fa491c91209b86cca17ccf78820/patches/SLES-50306_6EA9DDA9.pnach",
+      "credit": "felixthecat1970 progressive setup; ElHecht widescreen reference (not enabled)"
+    },
+    {
+      "url": "https://github.com/Gabominated/PCSX2/issues/18#issuecomment-2811285666",
+      "credit": "PAL 30 FPS report; final original-word comment is a typo, actual original AC2243F0 verified"
+    },
+    {
+      "url": "https://github.com/NobodyCatchMe-AZ92/CVX60---60fps-Patch-for-Resident-Evil-CODE-Veronica-PS2-and-GC/blob/main/ps2/pal60.py",
+      "credit": "PAL aspect/tick corrections and 50-unit clock ratio reference; no 60 FPS interpolator or guest code cave copied"
+    }
+  ]
+}

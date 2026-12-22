@@ -9,7 +9,13 @@ Game-specific patches for PS Patch System. Each title lists the game build it wa
 | [Resident Evil 2 Remake](patches/PPSA04289/README.md) | PPSA04289 | 01.000.003 | 120 Hz output with native ray tracing, 40 fps cap |
 | [Resident Evil 3 Remake](patches/PPSA03953/README.md) | PPSA03953 | 01.000.004 | 120 Hz output with native ray tracing, 40 fps cap |
 
-## Install
+## Candidates under development
+
+| Game | Build | Work started | Status |
+| --- | --- | --- | --- |
+| [Code Veronica X PAL](patches/CUSA07343/README.md) | CUSA07343 01.00 / SLES-50306 | 60 Hz/30 FPS boot Lua, PAL timer compensation, CVX60 audit and image-quality profile | Offline candidate; not installed or measured; no XML deployment artifact |
+
+## Install supported XML patches
 
 1. Open the game's folder under `patches/` and find the XML named for its title ID. Check that the title ID and game version match your installation.
 2. Copy the XML to `/data/user/patches/xml_prospero/` on a console running PS Patch System. If the console already has a file for that title, save a copy before replacing it.
@@ -45,7 +51,9 @@ outputs and their different verification requirements.
 
 ## Repository layout
 
-Each `patches/<TitleID>/` folder contains the installable XML, a README with game-specific instructions, and any verification tools for that title.
+Each supported `patches/<TitleID>/` folder contains its XML, instructions and
+verification tools. Experimental folders explicitly identify their artifact type
+and outstanding validation; do not treat a boot-Lua candidate as an XML patch.
 
 `docs/` contains the reusable development workflow and tool inventory. `tools/`
 contains read-only environment checks; `toolchain/` contains SDK setup instructions

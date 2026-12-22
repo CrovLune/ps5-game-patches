@@ -25,6 +25,7 @@ tools fit together.
 | Frame-time measurement and display signal information | Establish achieved cadence and actual output refresh rate | Record the measurement method/device in each case; the TV's signal panel alone does not establish rendered fps |
 | Git / GitHub CLI | Version patch definitions, tooling and documentation | [Git](https://git-scm.com/downloads), [GitHub CLI](https://cli.github.com/) |
 | Gitleaks (optional) | Check proposed repository content for secrets | [Project](https://github.com/gitleaks/gitleaks) |
+| Lua / luac | Syntax and mocked Sony boot-config callback checks | Lua 5.3-compatible syntax for the target; host interpreter/compiler separately installed |
 
 ## Host environment
 
@@ -39,6 +40,11 @@ python3 -m venv .venv
 The setup checker is read-only. Default checks require Git and the analysis Python
 packages. Other host commands are reported as optional because they are needed
 only for particular development stages. It does not install or start services.
+
+The [Code Veronica candidate](../patches/CUSA07343/README.md) additionally checks
+MIPS arithmetic, readable guest ELF address mapping, generated Lua and mocked
+clock hooks. It audits the pinned public CVX60 PAL release without executing it.
+Neither its code builder nor its audit tool deploys anything to a console.
 
 `prospero-clang` and the target SDK are separate prerequisites; cloning this
 repository installs neither. A previously used local Docker image was named

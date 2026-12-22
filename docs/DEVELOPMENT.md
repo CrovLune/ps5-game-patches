@@ -12,6 +12,7 @@ See the [tool inventory and setup](TOOLS.md).
 | PS Patch System XML | Title/build selection and executable patch addresses/bytes | Installable patch definition for the supported manager/environment |
 | Patched readable ELF analysis copy | A separate readable file with verified edits | An offline candidate for analysis; not automatically an installable eboot |
 | Live research edit | Changes in one running game session | A way to investigate behavior; it does not by itself create either artifact above |
+| PS2 guest boot-Lua candidate | Guarded guest instruction replacements and managed callbacks | A prototype for a compatible Sony emulator boot-loading path; not native PS5 XML |
 
 This repository distributes XML definitions. Its RE2 helper optionally produces
 an ELF analysis copy. Neither the helper nor a raw game-image capture constructs,
@@ -43,6 +44,14 @@ removed when the verifier requires clean stock bytes, and record that baseline.
 PS4 CUSA builds and native PS5 PPSA builds of the same game are separate targets.
 Their metadata, code locations and capture/tool compatibility must be established
 independently.
+
+For a PS2 Classic hosted by a PS4 emulator, also distinguish the native host image
+from guest EE addresses. A PCSX2 address or extended-code type prefix is not a
+native eboot offset. Decode partial writes, validate the entire original opcode,
+and preserve the existing title config. Startup display initialization must be
+patched before execution; matching changed RAM after JIT compilation does not
+prove the compiled code uses it. The [Code Veronica case](../patches/CUSA07343/README.md)
+records a boot-only prototype and its still-unverified deployment boundary.
 
 ## 2. Establish the address model
 

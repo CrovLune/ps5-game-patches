@@ -1,0 +1,18 @@
+{
+  "status": "port-audit-only-not-deployed",
+  "cvx60Version": "v2.0",
+  "pnachSha256": "6b0e9deaff76f7ef90542a682379d54043f77eeffcf87136230e5f7c3e82bb9e",
+  "writeWords": 3605,
+  "verifiedOriginalEntryWords": 6,
+  "zeroBaselinePayloadWords": 3599,
+  "payloadStart": "01E78000",
+  "payloadEndExclusive": "01E7B83C",
+  "overlapsBasePatch": false,
+  "sonyEmulatorTested": false,
+  "remainingChecks": [
+    "prove code/BSS allocation stays unused",
+    "load payload before installing entry hooks",
+    "verify JIT replacement and API support at cold boot",
+    "measure real cadence and check timer/audio behavior"
+  ]
+}
