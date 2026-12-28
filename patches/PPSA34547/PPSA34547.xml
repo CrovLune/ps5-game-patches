@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <TitleID>
+    <ID>PPSA34547</ID>
+  </TitleID>
+  <Metadata Title="CONTROL Resonant" Name="40 fps Quality via native Balanced timing" Note="Select Quality. Targets 40 fps on a 120 Hz display; falls back to 30 fps without 120 Hz. Retains the base PS5 renderer/upscaler. Ray tracing is unchanged." Author="Codex" PatchVer="0.1" AppVer="01.300.300" ImageBase="0x00000000" AppElf="eboot.bin">
+    <PatchList>
+      <!-- Expected original: 740c -->
+      <Line Type="bytes" Address="0x0194B177" Value="741b" />
+      <!-- Expected original: 85c0742b8b034983fc0d0f94c183f8010f95c208ca74154983fc0d0f94c185c00f94c020c8c44279f7ffeb0341d1ef -->
+      <Line Type="bytes" Address="0x01DD3779" Value="85c0742b833b01750f4983fc0d742041d1ef4183d700eb17833b0075124983fc0d750c41d1e7909090909090909090" />
+    </PatchList>
+  </Metadata>
+</Patch>

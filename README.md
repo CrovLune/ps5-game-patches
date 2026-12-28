@@ -14,6 +14,12 @@ Code Veronica's boot and current saved scene were tested on a PS5: about 60
 internal renderer swaps/s with widescreen and reduced blur. See its case README
 for measured scope, remaining 30 FPS paths and external-file requirements.
 
+## Experimental candidates
+
+| Game | Title ID / build | Status |
+| --- | --- | --- |
+| [CONTROL Resonant](patches/PPSA34547/README.md) | PPSA34547 / 01.300.300 | Quality 40 FPS via native Balanced timing; offline checks passed, console validation pending; RT unchanged |
+
 ## Install supported XML patches
 
 1. Open the game's folder under `patches/` and find the XML named for its title ID. Check that the title ID and game version match your installation.

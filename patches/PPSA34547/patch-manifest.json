@@ -1,0 +1,52 @@
+{
+  "titleId": "PPSA34547",
+  "version": "01.300.300",
+  "status": "offline tests passed; candidate enabled; first patched launch and gameplay measurement pending",
+  "inputSha256": "d5600da7f6297f57c8b9bc2babc0c384739c948de70737544fc73e48c9347b17",
+  "edits": [
+    {
+      "name": "Quality half-rate uses native adaptive Balanced timing",
+      "offset": "0194B177",
+      "original": "740c",
+      "replacement": "741b"
+    },
+    {
+      "name": "Round up cadence when a supported 120 Hz transition fails",
+      "offset": "01DD3779",
+      "original": "85c0742b8b034983fc0d0f94c183f8010f95c208ca74154983fc0d0f94c185c00f94c020c8c44279f7ffeb0341d1ef",
+      "replacement": "85c0742b833b01750f4983fc0d742041d1ef4183d700eb17833b0075124983fc0d750c41d1e7909090909090909090"
+    }
+  ],
+  "description": "Keep native Quality rendering; use Balanced automatic 120 Hz / three-refresh timing for half-rate VSync, with a rounded-up failure fallback.",
+  "imageLayout": "flat native-module-relative capture",
+  "imageLength": 94748672,
+  "fingerprints": [
+    {
+      "offset": "0194B140",
+      "length": 204,
+      "sha256": "7836110ae83725c6c645051c251ec92375c6857fcb472c788b13939109fd61ed"
+    },
+    {
+      "offset": "01DD3710",
+      "length": 214,
+      "sha256": "0a068e9841994513e044ba80de3187841bc9e136a73ebf60c44a3b1eb8c73ced"
+    }
+  ],
+  "expectedSettings": {
+    "qualityVsyncMode": 2,
+    "nativeBalancedVsyncMode": 3,
+    "proFlag": 0,
+    "softwareFpsLimit": 360.0,
+    "proFlagOffset": "05A59F90",
+    "settingsPointerOffset": "0568CF20",
+    "vsyncField": "000000A4",
+    "softwareFpsField": "00000124",
+    "timingPointerOffset": "056E1D40",
+    "timingFields": {
+      "hfr": 8,
+      "divisor": 12,
+      "softwareLimit": 16
+    }
+  },
+  "scope": "Standard PS5, exact build only; ray tracing and Pro/PSSR selection are not changed."
+}
