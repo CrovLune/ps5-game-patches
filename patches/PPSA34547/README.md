@@ -141,20 +141,19 @@ and frame-time assessment. Do not send a probe compiled for a stale PID.
 
 ## Ray tracing and PSSR investigation
 
-Remedy documents a Pro-only Balanced mode combining 40 FPS, ray tracing and PSSR.
-This patch borrows timing only. The native image also contains separate rendering
-presets, ray-tracing controls and a conditional enhanced-hardware ML-upscaler
-initialization path. A compatible independent base-PS5 RT path has not yet been
-verified; enabling the entire Pro profile is not part of this candidate.
+An [independent Low-reflections experiment](RT-EXPERIMENT.md) was attempted and
+**rolled back**. The first trial applied Low in the settings but left RT-device
+capability and per-frame pass flags off. A second trial isolated the RT startup
+query from the separate ML query, but crashed before the main menu. The verified
+Quality-40 XML is restored; no RT entry remains installed.
 
-The observed enhanced-hardware flag was zero. Its getter at 0x03FB7100
-feeds a conditional ML-upscaler initialization at 0x01DD4430, including an
-MFSR initialization and its failure path. Separate RT quality fields and shader
-names exist, but their presence does not prove that the base-console shader
-variants/resources can execute that preset. The next RT experiment needs an
-independent quality-setting path and verified compatible shader selection;
-spoofing the global hardware flag would also alter the upscaler path. No RT
-compatibility or performance claim is made for this build.
+The hardware flag remained zero during the first trial and was never patched.
+Its getter at 0x03FB7100 feeds separate device-RT and ML-upscaler decisions in
+0x01DD4430. The independent settings path and startup gates are now documented,
+but compatible standard-console RT initialization/resources/shaders remain
+unverified. RT/PSSR compatibility cannot be established from setting names or
+mocked instruction tests alone. See the failed-experiment notes and probes for
+exact evidence and rollback.
 
 Sources:
 

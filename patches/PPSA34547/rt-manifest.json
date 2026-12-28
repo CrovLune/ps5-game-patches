@@ -1,0 +1,40 @@
+{
+  "titleId": "PPSA34547",
+  "version": "01.300.300",
+  "status": "FAILED / rolled back: settings-only had no RT effect; isolated RT-device init crashed before menu",
+  "name": "Experimental RT reflections Low",
+  "scope": "Low RT reflections and isolated RT-device initialization; global hardware flag and separate ML query unchanged",
+  "functionOffset": "0x3a59010",
+  "functionLength": 85,
+  "functionSha256": "b23c5b750d11b878bcb7be5f4c7b1090710bef96f32ca6425765aecd09194ee8",
+  "helperOffset": "0x3a59092",
+  "helperLength": 12,
+  "edits": [
+    {
+      "offset": "03A59010",
+      "original": "c7476000000000",
+      "replacement": "e87d0000009090"
+    },
+    {
+      "offset": "03A59092",
+      "original": "cccccccccccccccccccccccc",
+      "replacement": "83676000c7474801000000c3"
+    },
+    {
+      "offset": "01DD4466",
+      "original": "e8952c1e02",
+      "replacement": "b001909090"
+    }
+  ],
+  "deviceInitFingerprint": {
+    "offset": "01DD4430",
+    "length": 145,
+    "sha256": "820a2f1ead1b9f2cd84ee380d2a6e3f52cd29b7cfbb2bee2612bff8f6525455d"
+  },
+  "deployable": false,
+  "consoleOutcome": {
+    "v1": "Loaded, but device RT capability and reflection/frame gates stayed zero",
+    "v2": "Crashed before main menu, as reported by user; failing instruction not captured",
+    "rollback": "Original 874-byte Quality-40 XML restored and enabled; RT entry disabled then removed"
+  }
+}

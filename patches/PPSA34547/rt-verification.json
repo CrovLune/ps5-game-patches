@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-28",
+  "titleId": "PPSA34547",
+  "version": "01.300.300",
+  "candidate": "v1: Low reflection setting only",
+  "result": "No RT rendering established; device and frame gates remained off",
+  "userReport": "Normal load, roughly 40 FPS, no apparent visual improvement",
+  "configuration": {
+    "rtFields": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "upscalerMode": 3,
+    "enhancedHardwareFlag": 0,
+    "nativeTiming": [
+      1,
+      3,
+      360.0
+    ]
+  },
+  "rendererGates": {
+    "deviceRTCapability": 0,
+    "rtMasterFlag": 1,
+    "reflectionEnableCvar": 0,
+    "frameFlags": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "measurement": {
+    "classification": "Engine frame tags with requested RT setting, not proof of active RT",
+    "sampleSeconds": 24.104105752000123,
+    "frameAdvance": 963,
+    "engineFrameTagsPerSecond": 39.95169992647795
+  },
+  "next": "Isolate RT-device startup query; retain separate ML query and global hardware flag",
+  "secondTrial": {
+    "candidate": "v2: isolate RT-device hardware-query call site",
+    "userReport": "Loaded but before menu crashed",
+    "result": "Failed before menu; no gameplay or RT performance result",
+    "mlQuery": "Separate original call site retained; its branch separation has offline coverage, not a successful runtime RT test",
+    "exactCrashCause": "Not established",
+    "rollback": "Original Quality-40 XML verified byte-for-byte; RT toggle disabled and entry removed"
+  },
+  "recovery": {
+    "userReport": "Loaded normally and paused",
+    "rtCodeAndInitialization": "All three original code/padding sites matched",
+    "rtFields": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "upscalerMode": 3,
+    "enhancedHardwareFlag": 0,
+    "deviceRTCapability": 0,
+    "qualityVsyncMode": 2,
+    "quality40Code": "Both replacement sequences matched",
+    "pausedCachedTiming": [
+      1,
+      1,
+      360.0
+    ],
+    "readErrors": 0,
+    "limitation": "No new gameplay sample after recovery; paused snapshot cached divisor 1 rather than gameplay divisor 3"
+  }
+}

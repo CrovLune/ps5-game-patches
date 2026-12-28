@@ -156,6 +156,23 @@ The included read-only probes and sanitized evidence show how to reproduce the
 state and cadence checks. Wider gameplay, unsupported-display behavior and RT
 compatibility remain separate validation items.
 
+### Verify requested graphics settings against actual render passes
+
+The [archived CONTROL RT experiment](../patches/PPSA34547/RT-EXPERIMENT.md)
+illustrates why a changed settings field is insufficient evidence. Low reflections
+was applied, but the device capability and actual frame-pass flags remained off.
+A separate RT-device startup edit preserved the ML-upscaler query in offline
+checks, then crashed before the menu on the console. It was disabled and the
+working timing-only XML restored. Normal export of that failed RT candidate is
+blocked; its source and outcomes are retained as research.
+
+Inspect device initialization, resource creation and pass flags alongside visual
+output. Distinguish RT functionality from upscaler precision and hardware selection.
+Mocked instruction tests can verify branches and state changes while leaving SDK,
+shader and hardware compatibility entirely unproven. A crash without a current
+fault record should remain an unknown cause, rather than being attributed to an
+upscaler or precision format by assumption.
+
 ## 4. Build the candidate and offline checks
 
 Preserve original bytes for every site. Assemble replacements with Clang/LLVM or
