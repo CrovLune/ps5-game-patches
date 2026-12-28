@@ -1,7 +1,7 @@
 {
   "titleId": "PPSA34547",
   "version": "01.300.300",
-  "status": "offline tests passed; candidate enabled; first patched launch and gameplay measurement pending",
+  "status": "console boot and native timing verified; 39.60 engine frame tags/s in one gameplay sample; broader performance testing pending",
   "inputSha256": "d5600da7f6297f57c8b9bc2babc0c384739c948de70737544fc73e48c9347b17",
   "edits": [
     {
@@ -35,9 +35,7 @@
   "expectedSettings": {
     "qualityVsyncMode": 2,
     "nativeBalancedVsyncMode": 3,
-    "proFlag": 0,
     "softwareFpsLimit": 360.0,
-    "proFlagOffset": "05A59F90",
     "settingsPointerOffset": "0568CF20",
     "vsyncField": "000000A4",
     "softwareFpsField": "00000124",
@@ -46,7 +44,9 @@
       "hfr": 8,
       "divisor": 12,
       "softwareLimit": 16
-    }
+    },
+    "enhancedHardwareFlag": 0,
+    "enhancedHardwareFlagOffset": "05A59F90"
   },
   "scope": "Standard PS5, exact build only; ray tracing and Pro/PSSR selection are not changed."
 }

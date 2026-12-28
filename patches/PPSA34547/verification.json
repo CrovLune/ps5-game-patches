@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-28",
+  "titleId": "PPSA34547",
+  "version": "01.300.300",
+  "hardware": "Standard PS5",
+  "selectedMode": "Quality",
+  "display120Hz": "User confirmed",
+  "pictureAndAudio": "User reported normal load",
+  "patchReadback": "Both complete edit sequences matched",
+  "settingsComparison": "All 96 sampled settings words matched immediately before/after the patched relaunch",
+  "enhancedHardwareFlag": 0,
+  "appliedTimingBefore": [
+    0,
+    2,
+    360.0
+  ],
+  "appliedTimingAfter": [
+    1,
+    3,
+    360.0
+  ],
+  "activeCheats": 0,
+  "global120HzOverride": false,
+  "measurement": {
+    "classification": "Engine frame tags; not unique HDMI frames or individual frame times",
+    "sampleSeconds": 24.113809877999756,
+    "frameAdvance": 955,
+    "engineFrameTagsPerSecond": 39.60386205380571,
+    "samples": [
+      {
+        "seconds": 0.0,
+        "frameAdvance": 0,
+        "coherent": true
+      },
+      {
+        "seconds": 1.004300667,
+        "frameAdvance": 40,
+        "coherent": true
+      },
+      {
+        "seconds": 2.009669565,
+        "frameAdvance": 80,
+        "coherent": true
+      },
+      {
+        "seconds": 3.013735209,
+        "frameAdvance": 120,
+        "coherent": true
+      },
+      {
+        "seconds": 4.017582989,
+        "frameAdvance": 160,
+        "coherent": true
+      },
+      {
+        "seconds": 5.022554007,
+        "frameAdvance": 200,
+        "coherent": true
+      },
+      {
+        "seconds": 6.026856358,
+        "frameAdvance": 240,
+        "coherent": true
+      },
+      {
+        "seconds": 7.033681825,
+        "frameAdvance": 280,
+        "coherent": true
+      },
+      {
+        "seconds": 8.037904552,
+        "frameAdvance": 321,
+        "coherent": true
+      },
+      {
+        "seconds": 9.042230397,
+        "frameAdvance": 361,
+        "coherent": true
+      },
+      {
+        "seconds": 10.046763843,
+        "frameAdvance": 399,
+        "coherent": true
+      },
+      {
+        "seconds": 11.05115095,
+        "frameAdvance": 437,
+        "coherent": true
+      },
+      {
+        "seconds": 12.056867613,
+        "frameAdvance": 477,
+        "coherent": true
+      },
+      {
+        "seconds": 13.061195703,
+        "frameAdvance": 517,
+        "coherent": true
+      },
+      {
+        "seconds": 14.065278026,
+        "frameAdvance": 557,
+        "coherent": true
+      },
+      {
+        "seconds": 15.069189793,
+        "frameAdvance": 597,
+        "coherent": true
+      },
+      {
+        "seconds": 16.073904779,
+        "frameAdvance": 637,
+        "coherent": true
+      },
+      {
+        "seconds": 17.079783817,
+        "frameAdvance": 678,
+        "coherent": true
+      },
+      {
+        "seconds": 18.086589398,
+        "frameAdvance": 718,
+        "coherent": true
+      },
+      {
+        "seconds": 19.090472058,
+        "frameAdvance": 758,
+        "coherent": true
+      },
+      {
+        "seconds": 20.095100043,
+        "frameAdvance": 797,
+        "coherent": true
+      },
+      {
+        "seconds": 21.099623866,
+        "frameAdvance": 835,
+        "coherent": true
+      },
+      {
+        "seconds": 22.10454581,
+        "frameAdvance": 875,
+        "coherent": true
+      },
+      {
+        "seconds": 23.109369367,
+        "frameAdvance": 915,
+        "coherent": true
+      },
+      {
+        "seconds": 24.113809878,
+        "frameAdvance": 955,
+        "coherent": true
+      }
+    ]
+  },
+  "readErrors": 0,
+  "offlineTests": {
+    "testMethods": 3,
+    "outputTransitionCases": 126,
+    "result": "passed"
+  },
+  "remaining": [
+    "Combat and varied scenes not sampled",
+    "Non-120Hz display and failed-transition fallback tested offline only",
+    "Ray tracing compatibility not established; not enabled"
+  ]
+}

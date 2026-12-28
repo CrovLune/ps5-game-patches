@@ -1,9 +1,26 @@
-# CONTROL Resonant — 40 FPS Quality candidate
+# CONTROL Resonant — 40 FPS Quality
 
-Target: **PPSA34547 01.300.300**, native PS5. Status: offline tests passed;
-candidate staged and enabled in PS Patch System; first patched launch and gameplay measurement pending. Select **Quality** in the
-game. The candidate retains its rendering preset and base-console upscaler.
+Target: **PPSA34547 01.300.300**, native PS5. Status: console boot and native
+timing verified; one gameplay sample measured **39.60 engine frame tags/s**.
+Select **Quality** in the game. The candidate retains its rendering preset and base-console upscaler.
 Ray tracing and the Pro/PSSR selection are not changed.
+
+## Console result and scope
+
+On 2026-12-28, a standard PS5 booted and loaded the save normally with both edits.
+The user confirmed stable picture/audio and a 120 Hz display signal. Both complete
+patch sites matched on readback. Quality remained VSync mode 2, the applied timing
+changed from `[0, 2, 360]` to `[1, 3, 360]`, and the cached enhanced-hardware flag
+remained zero. All 96 sampled settings words matched in the initial before/after
+snapshots. Existing cheats and the global 120 Hz override were off.
+
+During user-confirmed gameplay in one area, **955 engine frame tags advanced over
+24.11381 seconds**, or **39.60386/s**. All 25 ring snapshots were coherent, the
+session stayed unchanged, and there were zero read errors. This verifies a near-40
+cadence in that sample. It does not establish a locked 40 across combat/other
+areas or verify unique HDMI frames and individual frame times. The 60 Hz and
+failed-transition fallback branches have offline coverage but were not exercised
+on a different display. [Sanitized measurement evidence](verification.json).
 
 ## Implementation
 
@@ -90,6 +107,37 @@ was closed before staging, and no existing per-title file was replaced.
 6. Confirm TV signal, picture/audio, gameplay behavior and timing in representative
    scenes. Publish measured scope and failures rather than equating a 120 Hz signal
    with a locked 40 FPS experience. Disable and relaunch for rollback.
+
+## Read-only console probe
+
+The included [SDK probe](read_probe.c) checks the main mappings and actual process
+birth, validates pointed-to readable allocations, and reads only this build's
+settings, patch sites and frame ring. [Host transport](read_probe.py) verifies the
+HTTP title/build/base and session before and after the read. It never writes game
+memory. It requires the already available SDK read interface and loader.
+
+Read `/api/state` first, then replace `CURRENT_PID` below with the fresh numeric
+PID. Rebuild after every game restart. Copy `read_probe.c` into an external work
+directory mounted as `/work` in the toolchain; keep compiled artifacts and output
+outside Git. Use the same Docker invocation as the [SDK guide](../../toolchain/README.md),
+with these compiler commands inside the container:
+
+```sh
+/opt/ps5-payload-sdk/bin/prospero-clang -O2 -Wall -Werror -DGAME_PID=CURRENT_PID /work/read_probe.c -o /work/probe.elf
+/opt/ps5-payload-sdk/bin/prospero-clang -O2 -Wall -Werror -DGAME_PID=CURRENT_PID -DSAMPLE_FRAMES /work/read_probe.c -o /work/frames.elf
+```
+
+Run from the repository root, using the existing console host and external files:
+
+```sh
+python3 patches/PPSA34547/read_probe.py PS5_HOST /external/probe.elf --output /external/new-snapshot.json
+python3 patches/PPSA34547/read_probe.py PS5_HOST /external/frames.elf --output /external/new-frames.json
+```
+
+The second command takes approximately 24 seconds. Keep gameplay in one scene for
+the sample. Its output explicitly reports engine frame tags per second; a GPU
+capture or frame-by-frame HDMI analysis is still needed for a unique-presented-frame
+and frame-time assessment. Do not send a probe compiled for a stale PID.
 
 ## Ray tracing and PSSR investigation
 

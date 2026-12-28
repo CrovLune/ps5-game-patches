@@ -138,6 +138,24 @@ See the [RE2 case](../patches/PPSA04289/README.md) and
 This behavior is game-specific; the same divisor or flags cannot be assumed for
 another engine or update.
 
+### Reuse native Balanced timing independently of rendering quality
+
+[CONTROL Resonant's exact-build case](../patches/PPSA34547/README.md) follows the
+Quality VSync mode into an existing adaptive Balanced timing path while retaining
+the Quality settings. Trace the timing selector, capability query, output request,
+interval conversion and applied-state cache as one chain. A Pro-only graphics
+preset can bundle timing, RT and ML upscaling; changing that whole preset is a
+different experiment from reusing its pacing.
+
+Test output-request failure as well as capability detection. In this case the
+original fallback floor-halved a divisor of three to one when an HFR transition
+failed. The candidate rounds it up to two, retaining a 30 FPS target on 60 Hz.
+Instruction tests cover that branch; the console test confirmed the supported
+120 Hz path and measured 39.60 engine frame tags/s in one gameplay sample.
+The included read-only probes and sanitized evidence show how to reproduce the
+state and cadence checks. Wider gameplay, unsupported-display behavior and RT
+compatibility remain separate validation items.
+
 ## 4. Build the candidate and offline checks
 
 Preserve original bytes for every site. Assemble replacements with Clang/LLVM or

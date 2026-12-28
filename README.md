@@ -18,7 +18,7 @@ for measured scope, remaining 30 FPS paths and external-file requirements.
 
 | Game | Title ID / build | Status |
 | --- | --- | --- |
-| [CONTROL Resonant](patches/PPSA34547/README.md) | PPSA34547 / 01.300.300 | Quality 40 FPS via native Balanced timing; offline checks passed, console validation pending; RT unchanged |
+| [CONTROL Resonant](patches/PPSA34547/README.md) | PPSA34547 / 01.300.300 | Quality 40 FPS via native Balanced timing; console tested at 39.60 engine frame tags/s in one scene; RT unchanged |
 
 ## Install supported XML patches
 
