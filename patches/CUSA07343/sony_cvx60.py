@@ -16,6 +16,11 @@ def plan(image, pnach):
     core = audit(image, pnach)
     integration = json.loads((ROOT / 'sony-integration.json').read_text())
     quality = json.loads((ROOT / 'quality-profile.json').read_text())
+    timing_fix = json.loads((ROOT / 'cvx60-pacing-fix.json').read_text())
+    for item in timing_fix['nativeOriginals']:
+        address = int(item['address'], 16)
+        if struct.unpack_from('<I', image, address)[0] != int(item['original'], 16):
+            raise ValueError(f'Native late-frame wait mismatch at {address:08X}')
     extra = [integration['bootstrap'], *integration['heapReservation'],
              *quality['aspect']['writes'], quality['motionBlur']]
     for edit in extra:
@@ -28,7 +33,7 @@ def plan(image, pnach):
         raise ValueError('CVX60 allocation is not empty in this baseline')
     return {'status': 'generated-not-deployed-by-this-tool',
             'referenceLiveReport': 'sony-live-verification.json', 'base': base, 'core': core,
-            'integration': integration, 'quality': quality}
+            'integration': integration, 'quality': quality, 'timingFix': timing_fix}
 
 
 def generate(image, pnach, renderer='cvx60', widescreen=True, blur='low'):
@@ -72,7 +77,14 @@ assert(type(ee.ReadMem32) == "function" and type(ee.WriteMem32) == "function", "
     if renderer == 'cvx60':
         integration = report['integration']
         rows = parse(pnach.decode('utf-8-sig'))
-        payload = sorted((a, w) for a, w in rows if a not in ENTRY_ORIGINALS)
+        timing_fix = report['timingFix']
+        site = int(timing_fix['payloadAddress'], 16)
+        words = dict(rows)
+        if (words.get(site) != int(timing_fix['original'], 16)
+                or words.get(int(timing_fix['delaySlotAddress'], 16)) != int(timing_fix['delaySlotOriginal'], 16)):
+            raise ValueError('CVX60 late-frame tail-jump mismatch')
+        payload = sorted((a, int(timing_fix['replacement'], 16) if a == site else w)
+                         for a, w in rows if a not in ENTRY_ORIGINALS)
         entries = [(a, ENTRY_ORIGINALS[a], w) for a, w in rows if a in ENTRY_ORIGINALS]
         heap = [(int(e['address'], 16), int(e['original'], 16), int(e['replacement'], 16))
                 for e in integration['heapReservation']]
@@ -121,11 +133,12 @@ emu.AddEntryPointHook(function()
         error(message)
     end
     booted = true
-    log("CVX60 initialized; heap begins at 01E9D520; live pacing unverified")
+    log("CVX60 initialized; heap begins at 01E9D520; late-frame pacing fix 1; live pacing unverified")
 end)
 '''
     source += 'log("profile registered: %s; widescreen=%s; blur=%s")\n' % (renderer, str(widescreen).lower(), blur)
-    report['profile'] = {'renderer': renderer, 'widescreen': widescreen, 'blur': blur}
+    report['profile'] = {'renderer': renderer, 'widescreen': widescreen, 'blur': blur,
+                         'lateFrameFix': renderer == 'cvx60'}
     return source, report
 
 

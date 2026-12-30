@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-30",
+  "titleId": "CUSA07343",
+  "version": "01.00",
+  "guest": "SLES-50306",
+  "reportedIssue": "In-engine dialogue speeds up, skips ahead and cuts off speech",
+  "before": {
+    "longestActiveDialogue": {
+      "seconds": 21.797284984000726,
+      "logicTicks": 721,
+      "logicTicksPerSecond": 33.07751403577171,
+      "lateTicks": 147,
+      "extraFrames": 565,
+      "readErrors": 0
+    },
+    "lateOnlyBurst": {
+      "seconds": 2.3903754520033544,
+      "logicTicks": 133,
+      "logicTicksPerSecond": 55.63979494875325,
+      "lateTicks": 133,
+      "extraFrames": 0,
+      "readErrors": 0
+    }
+  },
+  "after": {
+    "longestActiveDialogue": {
+      "seconds": 52.98163760999887,
+      "logicTicks": 1585,
+      "logicTicksPerSecond": 29.916025089056017,
+      "lateTicks": 198,
+      "extraFrames": 1364,
+      "readErrors": 0
+    },
+    "lateOnlyBurst": {
+      "seconds": 4.805630525999732,
+      "logicTicks": 143,
+      "logicTicksPerSecond": 29.756761204660283,
+      "lateTicks": 144,
+      "extraFrames": 0,
+      "readErrors": 0
+    }
+  },
+  "installedLuaSha256": "3d01a9dc8b38e93c07d19dd2352d6e8d5fe28fbcb787d76af8f6bed1ed415b4c",
+  "profile": "quality-pacing1",
+  "fixedWord": "080BA27C",
+  "userPlaybackConfirmation": "Normal speed and speech stays in sync",
+  "measurementScope": "Internal logic tick and renderer counters with state/camera flags, not HDMI frame times",
+  "offlineTests": {
+    "passed": 17,
+    "skippedExternalInputTests": 6
+  },
+  "inputProvenance": "Zero-error current guest capture, normalized only offline at verified recorded install sites/reserved allocation; not a new unpatched boot capture",
+  "status": "Verified corrected boot and replayed dialogue",
+  "preservedSettings": [
+    "CVX60 normal interpolated path",
+    "16:9",
+    "low blur",
+    "PAL play/countdown clocks",
+    "existing CLI"
+  ]
+}

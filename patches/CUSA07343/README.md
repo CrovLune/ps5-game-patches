@@ -8,6 +8,15 @@ The existing live health/ammo/save cheats were not changed during this work.
 
 For another PS2 game/emulator build, follow the [reusable end-to-end recipe](../../docs/PS2-ON-PS5.md) and [case template](../../docs/PS2_CASE_TEMPLATE.md). This folder supplies the worked implementation; its addresses and CVX60 renderer are game-specific.
 
+## Dialogue timing correction
+
+A reported in-engine dialogue speed-up was traced to CVX60's late-frame branch,
+which could advance logic after one refresh instead of two. The builder now
+applies a guarded one-word [pacing correction](LATE-FRAME-PACING.md). The corrected
+PS5 replay measured **29.92 logic ticks/s over 52.98 seconds**, and the user
+confirmed normal speed and synchronized speech. Older
+generated profiles need to be rebuilt and selected at a clean launch.
+
 ## Enabled picture and motion profile
 
 1. Switch the PAL game from 50 Hz/25 logic updates to 480p/60 Hz and 30 updates.
@@ -153,8 +162,11 @@ clamping, PAL fallback and CVX60 parser limits. The Lua API is mocked: passing i
 does not prove compatibility with the actual emulator. The five additional Sony
 integration tests exercise payload-before-entry ordering, conflict refusal without
 writes, heap reservation, guarded widescreen updates, repeat-boot rejection and
-the actual release's MIPS64 state initializer. All thirteen tests passed with the
-external verified PAL capture and pinned CVX60 release.
+the actual release's MIPS64 state initializer. Those thirteen original tests passed with the
+external verified PAL capture and pinned CVX60 release. The pacing correction adds
+three real-wait-loop regression tests and an incompatible-native-wait refusal test;
+the full current repository run passed **17 tests**, with six unrelated tests
+skipped because their external inputs were not supplied.
 
 ## Deployment and tested scope
 

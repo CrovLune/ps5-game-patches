@@ -8,12 +8,15 @@ Frame-rate and graphics patches for native PS5 games and PS2 games running on PS
 | --- | --- | --- | --- |
 | [Resident Evil 2 Remake](patches/PPSA04289/README.md) | PPSA04289 | 01.000.003 | 120 Hz output with native ray tracing, 40 fps cap |
 | [Resident Evil 3 Remake](patches/PPSA03953/README.md) | PPSA03953 | 01.000.004 | 120 Hz output with native ray tracing, 40 fps cap |
-| [Code Veronica X PAL](patches/CUSA07343/README.md) | CUSA07343 / SLES-50306 | 01.00 | CVX60 interpolated rendering, 16:9, low blur; requires external Sony Lua/config files |
+| [Code Veronica X PAL](patches/CUSA07343/README.md) | CUSA07343 / SLES-50306 | 01.00 | CVX60 interpolated rendering with dialogue pacing fix, 16:9, low blur; requires external Sony Lua/config files |
 | [CONTROL Resonant](patches/PPSA34547/README.md) | PPSA34547 | 01.300.300 | Quality mode targeting 40 fps through native 120 Hz / three-refresh timing; RT unchanged |
 
 Code Veronica's boot and current saved scene were tested on a PS5: about 60
 internal renderer swaps/s with widescreen and reduced blur. See its case README
 for measured scope, remaining 30 FPS paths and external-file requirements.
+
+Code Veronica's updated builder also fixes a late-frame dialogue speed-up;
+[existing profiles must be regenerated](patches/CUSA07343/LATE-FRAME-PACING.md).
 
 CONTROL Resonant's Quality-40 patch was console tested at **39.60 engine frame
 tags/s** in one gameplay scene. Select **Quality** and use a **120 Hz display**;

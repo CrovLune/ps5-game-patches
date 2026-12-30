@@ -105,6 +105,10 @@ graphics instructions or replace the currently loaded script during play.
 | CVX60 | `--renderer cvx60 --four-three --blur stock` | `CVX60 initialized` marker, payload/entry/heap readback, extra renderer frames actually executing |
 | Final picture | `--renderer cvx60 --blur low` | Host 16:9 plus correct game FOV/FMV geometry; reduced blur and preserved lighting |
 
+The current builder includes the [late-frame dialogue pacing correction](LATE-FRAME-PACING.md).
+Existing generated Lua must be rebuilt; the filename XML is unchanged. The fixed
+profile changes only the CVX60 late branch to use the native two-vblank swap.
+
 The final profile uses guarded data writes for the three official PAL widescreen
 values. An emulator Vsync hook reapplies them only when their original values
 are present, including menus/startup FMVs where the gameplay play clock is idle;
@@ -146,11 +150,12 @@ above. This work did not configure console-wide payload autostart.
 The deployed profile layout is:
 
 ```
-/data/cvx.cfg                         # selects quality; read at next game boot
+/data/cvx.cfg                         # selects quality-pacing1; read at next game boot
 /data/cvx-graphics/patches/            # known-working no-graphics probe + stock CLI
 /data/cvx-graphics/base30/             # base30, 4:3, stock blur
 /data/cvx-graphics/cvx60/              # CVX60, 4:3, stock blur
-/data/cvx-graphics/quality/            # CVX60, 16:9, low blur (current)
+/data/cvx-graphics/quality/            # prior profile; late-frame dialogue timing bug
+/data/cvx-graphics/quality-pacing1/    # current: CVX60, 16:9, low blur + pacing fix
 ```
 
 Each directory contains `SLES-50306_config.lua` and the unchanged stock
@@ -158,7 +163,7 @@ Each directory contains `SLES-50306_config.lua` and the unchanged stock
 
 ```sh
 python3 patches/CUSA07343/sony_config.py /external/config-emu-ps4.txt \
-  --profile-path /data/cvx-graphics/quality --output /external/new-cvx.cfg
+  --profile-path /data/cvx-graphics/quality-pacing1 --output /external/new-cvx.cfg
 ```
 
 Upload to a separate temporary `/data` filename, verify it, then rename it to

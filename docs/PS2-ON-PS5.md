@@ -370,3 +370,14 @@ update restarts the identification/original-word validation process.
 - [Official PCSX2 patch sources](https://github.com/PCSX2/pcsx2_patches); validate the selected serial/CRC and operation types.
 - [Pinned CVX60 source/build scripts](https://github.com/NobodyCatchMe-AZ92/CVX60---60fps-Patch-for-Resident-Evil-CODE-Veronica-PS2-and-GC/tree/0db54e57aa7ff50bfda122f5a1a4d91f347e13e2).
 - [Working Sony case](../patches/CUSA07343/README.md), [loader/recovery](../patches/CUSA07343/SONY-BOOT.md), [config-copy helper](../patches/CUSA07343/sony_config.py), [base verifier](../patches/CUSA07343/cvx_pal30.py), [release audit](../patches/CUSA07343/inspect_cvx60.py), [combined builder](../patches/CUSA07343/sony_cvx60.py) and [live evidence](../patches/CUSA07343/sony-live-verification.json).
+
+## Later regression: check logic on fallback frames
+
+A quiet-room 60 FPS renderer measurement can miss a logic-speed bug. The
+[CVX60 dialogue regression](../patches/CUSA07343/LATE-FRAME-PACING.md) ran logic
+at 55.64 ticks/s in a late-only burst because its fallback accepted one elapsed
+vblank. The local correction routes only that branch through the original
+two-vblank swap. The repeated PS5 dialogue then measured 29.92 logic ticks/s and
+the user confirmed normal speech/cut timing. Measure logic and fallback counters
+alongside render swaps in heavy scenes; a correct play clock or 60 Hz signal is
+insufficient. Existing generated scripts need rebuilding to receive this fix.

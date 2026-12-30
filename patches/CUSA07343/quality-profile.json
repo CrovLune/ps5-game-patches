@@ -12,7 +12,13 @@
     "state": "Sony entry-point bootstrap, heap reservation and interpolated renderer tested on PS5",
     "release": "https://github.com/NobodyCatchMe-AZ92/CVX60---60fps-Patch-for-Resident-Evil-CODE-Veronica-PS2-and-GC/releases/tag/v2.0",
     "archiveSha256": "3e3b08bfa666c0f1f22cbdd47a9d03dd72a4d489a94689d5a4cc4917fc79eb5f",
-    "extraDisplayLatencyMsApprox": 16
+    "extraDisplayLatencyMsApprox": 16,
+    "timingCorrection": {
+      "revision": 1,
+      "manifest": "cvx60-pacing-fix.json",
+      "report": "pacing-fix-verification.json",
+      "status": "Verified on PS5; preserves 30 Hz logic through late dialogue frames"
+    }
   },
   "aspect": {
     "target": "16:9",
@@ -66,10 +72,11 @@
     "status": "PCSX2 feature; no verified import path for installed Sony emulator"
   },
   "requiresColdBoot": true,
-  "integrationStatus": "Base30, isolated CVX60 and final CVX60/16:9/low-blur stages loaded normally. Final gameplay measured 59.85 custom swaps/s, 29.92 extra ticks/s and 49.85 PAL clock units/s with no late-frame fallback in a 24-second window.",
+  "integrationStatus": "Base30, isolated CVX60 and final CVX60/16:9/low-blur stages loaded normally. Final gameplay measured 59.85 custom swaps/s, 29.92 extra ticks/s and 49.85 PAL clock units/s with no late-frame fallback in a 24-second window. Late-frame pacing correction verified 2026-12-30: 29.92 logic ticks/s over 52.98 seconds of dialogue; user confirmed normal speed and synchronized speech.",
   "liveValidation": {
     "scope": "current saved scene and startup/load",
     "report": "sony-live-verification.json",
-    "fullGameRegression": false
+    "fullGameRegression": false,
+    "pacingReport": "pacing-fix-verification.json"
   }
 }

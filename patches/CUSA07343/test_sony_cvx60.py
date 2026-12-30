@@ -111,6 +111,12 @@ assert(memory[0x100068] == 0x3c0401e4 and memory[0x100070] == 0x24844900)
         with self.assertRaises(ValueError):
             sony_cvx60.generate(bytes(image), self.pnach)
 
+    def test_unknown_native_wait_refused(self):
+        image = bytearray(self.image)
+        image[0x2e8a40] ^= 1
+        with self.assertRaises(ValueError):
+            sony_cvx60.generate(bytes(image), self.pnach)
+
     def test_release_state_initializer_actual_mips(self):
         from unicorn import Uc, UC_ARCH_MIPS, UC_MODE_MIPS64, UC_MODE_LITTLE_ENDIAN
         from unicorn.mips_const import UC_MIPS_REG_RA

@@ -1,0 +1,42 @@
+{
+  "revision": 1,
+  "name": "Preserve 30 Hz logic on CVX60 late frames",
+  "target": "CUSA07343 01.00 / SLES-50306 / CVX60 v2.0 PAL",
+  "payloadAddress": "01E7B594",
+  "original": "0879EBDE",
+  "replacement": "080BA27C",
+  "originalTarget": "01E7AF78",
+  "replacementTarget": "002E89F0",
+  "delaySlotAddress": "01E7B598",
+  "delaySlotOriginal": "27BD0020",
+  "nativeOriginals": [
+    {
+      "address": "002E89F0",
+      "original": "27BDFFF0"
+    },
+    {
+      "address": "002E8A38",
+      "original": "3C010114"
+    },
+    {
+      "address": "002E8A3C",
+      "original": "8C224398"
+    },
+    {
+      "address": "002E8A40",
+      "original": "2C420002"
+    },
+    {
+      "address": "002E8A44",
+      "original": "1440FFFA"
+    },
+    {
+      "address": "002E8A48",
+      "original": "00000000"
+    }
+  ],
+  "reason": "A late tick with one vblank already elapsed must wait for the second before the next logic update. The original custom swap accepts one, allowing near-60 Hz logic during heavy dialogue scenes.",
+  "scope": "One startup payload word. Native two-vblank buffer swap preserves tick callbacks and avoids a second pad read. Normal two-presentation interpolation remains unchanged.",
+  "status": "installed and verified on PS5: dialogue logic near 30 Hz; user confirmed normal speed and synchronized speech",
+  "verification": "pacing-fix-verification.json"
+}
